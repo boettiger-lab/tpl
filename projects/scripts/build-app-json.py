@@ -10,12 +10,18 @@ import json, pathlib
 here = pathlib.Path(__file__).resolve().parent.parent
 ids = json.loads((here / 'config/tpl-ids.json').read_text())
 
-RULE = r"'(?i)trust for public land|\bTPL\b'"
+# A record names TPL when, after its bookkeeping mentions are removed (Almanac
+# notes such as "overlapped with TPL ID 10432695" or "dissolved by TPL to align
+# with the GIS data"), it contains "Trust for Public Land(s)" in any case, with
+# or without "the", or the capitalised abbreviation TPL or T.P.L.
+CLEAN = r"'(?i)(former\s+)?TPL\s+(unique\s+)?ids?\b|dissolved\s+by\s+TPL|TPL\s+dissolved|TPL\s+website'"
+RULE = r"'(?i:trust\s+for\s+(the\s+)?public\s+lands?)|\bT\.?\s?P\.?\s?L\b'"
+names_tpl = lambda cols: f"regexp_matches(regexp_replace(concat_ws(' | ', {cols}), {CLEAN}, '', 'g'), {RULE})"
 ALM_TPL = ("tpl_id IN (SELECT tpl_id FROM read_parquet('s3://public-tpl/conservation-almanac-2024-funding.parquet') "
-           f"WHERE regexp_matches(concat_ws(' ', sponsor, program, data_provider, data_source), {RULE}) "
+           f"WHERE {names_tpl('sponsor, program, data_provider, data_source')} "
            "UNION SELECT tpl_id FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites.parquet') "
-           f"WHERE regexp_matches(concat_ws(' ', owner, manager, easement, comments, site), {RULE}))")
-WCB_TPL = f"regexp_matches(concat_ws(' ', PrimGrante, ProjName, Comment), {RULE})"
+           f"WHERE {names_tpl('owner, manager, easement, comments, site')})")
+WCB_TPL = names_tpl('PrimGrante, ProjName, Comment')
 
 STATES = [("AL","01","Alabama"),("AK","02","Alaska"),("AZ","04","Arizona"),("AR","05","Arkansas"),("CA","06","California"),
   ("CO","08","Colorado"),("CT","09","Connecticut"),("DE","10","Delaware"),("DC","11","District of Columbia"),("FL","12","Florida"),
@@ -55,8 +61,8 @@ app = {
             "<p>Projects are Conservation Almanac sites and California Wildlife Conservation Board (WCB) projects. "
             "The <b>Projects</b> setting switches between TPL projects and every project in both sources.</p>"
             "<p class=\"tile-note\"><b>Prototype.</b> The public Almanac has no field that marks a TPL project. Here a TPL project is "
-            "a site whose funding records, owner, manager, easement holder, notes or name mention the Trust for Public Land (or TPL), "
-            "and a WCB project whose grantee, name or notes do. That finds 521 Almanac sites and 25 WCB projects. "
+            "a site whose funding records (sponsor, program, data provider or source), owner, manager, easement holder, notes or name name the Trust for Public Land "
+            "in any of its spellings, and a WCB project whose grantee, name or notes do. That finds 444 Almanac sites and 25 WCB projects. "
             "Every number comes from fixed SQL; open “Method &amp; SQL” under any panel to read it.</p>"),
   "labels": {"area": "Area", "sections": "Report sections", "place_hint": "Click a project footprint on the map"},
   "controls": {"collapse": "auto"},

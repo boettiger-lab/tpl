@@ -15,10 +15,14 @@ A [glen-charts](https://github.com/SchmidtDSE/glen-charts) page, served at <http
 
 The public Almanac has no TPL-project field. A TPL project here is:
 
-- an Almanac site whose funding sponsor, program, data provider or source, or whose owner, manager, easement holder, notes or name, matches `trust for public land` or the word `TPL`;
-- a WCB project whose grantee, name or notes match the same pattern.
+- an Almanac site whose funding sponsor, program, data provider or source, or whose owner, manager, easement holder, notes or name, names TPL;
+- a WCB project whose grantee, name or notes name TPL.
 
-That gives 521 Almanac sites and 25 WCB projects. The rule is the `ALM_SET` and `WCB_SET` tokens in `config/app.json`, which every query uses. The map can't run SQL, so it filters on the id lists in `config/tpl-ids.json`. To regenerate those lists, run `scripts/tpl-ids.sql` and then `python3 scripts/build-app-json.py`.
+The records spell TPL many ways: "The Trust for Public Land", "TRUST FOR PUBLIC LAND", "Trust For Public Land", "Trust for Public Lands", "TPL", "TPL/Bixby II", "DACF/TPL", "Hillary Merritt, TPL", "TPL Senior Project Manager". The rule matches "trust for (the) public land(s)" in any case and the capitalised abbreviation `TPL` or `T.P.L.` as a word. It first removes the Almanac's bookkeeping notes, which mention TPL without meaning TPL took part: "overlapped with TPL ID 10432695", "TPL unique ID", "dissolved by TPL to align with the GIS data", "based on TPL website". Other land trusts with similar names ("Grafton Public Land Trust", "Kauai Public Land Trust") do not match.
+
+That gives 444 Almanac sites and 25 WCB projects. 140 of the sites match only because TPL is the data provider or source of their funding records (TPL staff or TPL files), such as Crocker Mountain (ME), Mayo River State Park (VA) and Franconia St. Croix Bluffs (MN). The rule is the `ALM_SET` and `WCB_SET` tokens in `config/app.json`, which every query uses. The map can't run SQL, so it filters on the id lists in `config/tpl-ids.json`. To regenerate those lists, run `scripts/tpl-ids.sql` and then `python3 scripts/build-app-json.py`.
+
+**Sites missing from the H3 layer:** the Almanac hex asset drops sites too small to hold a resolution-10 cell. 65 of the 444 TPL sites are missing, 52 of them in New Jersey (median 0.2 acres, 32 acres in all), so they are left out of counts. The fix belongs in the hex pipeline: give a polygon smaller than a cell the cell under its centroid.
 
 **WCB duplicates:** a WCB project is left out of the totals when half or more of its cells in the area lie in an Almanac site of the same set. Of the 25 TPL WCB projects, 20 share no cell with any Almanac site, so most are not duplicates.
 

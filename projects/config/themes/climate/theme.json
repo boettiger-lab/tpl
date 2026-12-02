@@ -1,0 +1,32 @@
+{
+  "label": "Climate risk",
+  "color": "#c2410c",
+  "blurb": "Projected heat, flood and sea-level-rise exposure, recent large wildfires and wildfire hazard on the project land.",
+  "queries": {
+    "heat": { "file": "heat.sql" },
+    "hazards": { "file": "hazards.sql" },
+    "fire_by_year": { "file": "fire_by_year.sql" }
+  },
+  "headlines": [
+    { "query": "heat", "field": "bio5_increase_c", "label": "Hottest-month warming by 2041–70", "format": "degC",
+      "detail_field": "bio5_baseline_c", "detail_format": "tempC", "detail_template": "from a {} max (1981–2010), SSP3-7.0", "compare": true },
+    { "query": "hazards", "field": "fld100_share", "label": "Project land in the 100-year floodplain", "format": "pct", "compare": true },
+    { "query": "hazards", "field": "burned_share", "label": "Burned by large wildfires 2015–24", "format": "pct",
+      "detail_field": "burned_acres", "detail_format": "acres", "detail_template": "{}", "compare": true },
+    { "query": "hazards", "field": "whp_high_share", "label": "High or very high wildfire hazard", "format": "pct", "compare": true }
+  ],
+  "charts": [
+    { "title": "Project land exposed to each hazard", "category": "__label", "format": "pct",
+      "pivot": [
+        { "label": "100-yr floodplain", "query": "hazards", "fields": { "v": "fld100_share" } },
+        { "label": "5 ft sea-level rise", "query": "hazards", "fields": { "v": "slr5ft_share" } },
+        { "label": "Burned 2015–24", "query": "hazards", "fields": { "v": "burned_share" } },
+        { "label": "High wildfire hazard", "query": "hazards", "fields": { "v": "whp_high_share" } } ],
+      "series": [ { "field": "v", "label": "Share of project land", "color": "#c2410c" } ] },
+    { "query": "fire_by_year", "title": "Large wildfires and prescribed fires by year", "subtitle": "Acres of project land inside MTBS fire perimeters",
+      "category": "year", "format": "acres",
+      "series": [ { "field": "wildfire_ac", "label": "Wildfire", "color": "#c2410c" },
+                  { "field": "rx_burn_ac", "label": "Prescribed fire", "color": "#eda100" } ] }
+  ],
+  "method": "All measures are on the project land: the union of the area's project footprints on resolution-10 H3 cells. Heat: CHELSA 2.1 BIO5 (max temperature of the warmest month), 1981–2010 baseline vs 2041–2070 under SSP3-7.0, median of five CMIP6 models, on resolution-8 cells weighted by their project land. Flood: FEMA National Flood Hazard Layer Special Flood Hazard Area; unmapped counties count as outside. Sea-level rise: NOAA 5 ft inundation. Fire: MTBS perimeters 2015–2024 (fires of 1,000 acres or more in the West, 500 in the East). Wildfire hazard: USFS Wildfire Hazard Potential 2023, classes High and Very High, on resolution-9 cells. The comparison line is every project of the same set in the state."
+}

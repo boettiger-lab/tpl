@@ -126,7 +126,6 @@ async function renderProject(el, { engine, app, explorer: ex }) {
     el.querySelector('[data-act=report]').onclick = async () => {
         const qs = new URLSearchParams((location.hash.split('?')[1]) || '');
         qs.delete('view');
-        if (p.state) qs.set('state', p.state);
         current = null;
         await ex.setView('profile');
         location.hash = `#${p.kind}/${encodeURIComponent(p.id)}?${qs}`;
@@ -272,6 +271,7 @@ const projectTable = {
 /** Called by the page once the explorer has started. */
 export function attach(ex) {
     explorer = ex;
+    if (typeof window !== "undefined") window.tplExplorer = ex;   // for tests and the console
     const m = ex.mapView?.map;
     if (!m) return;
     const LAYERS = ['ov-almanac-fill', 'ov-wcb-fill'];

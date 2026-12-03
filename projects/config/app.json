@@ -10,11 +10,11 @@
     ],
     "zoom": 3.6
   },
-  "intro": "<h2>Trust for Public Land projects</h2><p>Choose a state, then look at the whole state, one or more counties, or an area you draw or upload. The report summarises the projects in that area (how many, how many acres, what funded them) and then describes the land under the union of their footprints: climate risk, biodiversity and the communities around it. Choose <b>One project</b> and click a footprint on the map, or open a project from the table, for that project's details.</p><p>Projects are Conservation Almanac sites and California Wildlife Conservation Board (WCB) projects. The <b>Projects</b> setting switches between TPL projects and every project in both sources.</p><p class=\"tile-note\"><b>Prototype.</b> The public Almanac has no field that marks a TPL project. Here a TPL project is a site whose funding records (sponsor, program, data provider or source), owner, manager, easement holder, notes or name name the Trust for Public Land in any of its spellings, and a WCB project whose grantee, name or notes do. That finds 444 Almanac sites and 25 WCB projects. Every number comes from fixed SQL; open “Method &amp; SQL” under any panel to read it.</p>",
+  "intro": "<h2>Trust for Public Land projects</h2><p>Click a state on the map, or switch to counties and click one or more, or draw or upload an area. The report summarises the projects in that area (how many, how many acres, what funded them) and then describes the land under the union of their footprints: climate risk, biodiversity and the communities around it. Click a project footprint on the map, or open a project from the table, for that project's details.</p><p>Projects are Conservation Almanac sites and California Wildlife Conservation Board (WCB) projects. The <b>Projects</b> setting switches between TPL projects and every project in both sources.</p><p class=\"tile-note\"><b>Prototype.</b> The public Almanac has no field that marks a TPL project. Here a TPL project is a site whose funding records (sponsor, program, data provider or source), owner, manager, easement holder, notes or name name the Trust for Public Land in any of its spellings, and a WCB project whose grantee, name or notes do. That finds 444 Almanac sites and 25 WCB projects. Every number comes from fixed SQL; open “Method &amp; SQL” under any panel to read it.</p>",
   "labels": {
     "area": "Area",
     "sections": "Report sections",
-    "place_hint": "Click a project footprint on the map"
+    "place_hint": "Click an area on the map"
   },
   "controls": {
     "collapse": "auto"
@@ -522,380 +522,14 @@
           }
         }
       ]
-    },
-    {
-      "id": "state",
-      "label": "State",
-      "token": "STATE",
-      "control": "menu",
-      "default": "CA",
-      "options": [
-        {
-          "value": "AL",
-          "label": "Alabama",
-          "tokens": {
-            "STATEFP": "01"
-          }
-        },
-        {
-          "value": "AK",
-          "label": "Alaska",
-          "tokens": {
-            "STATEFP": "02"
-          }
-        },
-        {
-          "value": "AZ",
-          "label": "Arizona",
-          "tokens": {
-            "STATEFP": "04"
-          }
-        },
-        {
-          "value": "AR",
-          "label": "Arkansas",
-          "tokens": {
-            "STATEFP": "05"
-          }
-        },
-        {
-          "value": "CA",
-          "label": "California",
-          "tokens": {
-            "STATEFP": "06"
-          }
-        },
-        {
-          "value": "CO",
-          "label": "Colorado",
-          "tokens": {
-            "STATEFP": "08"
-          }
-        },
-        {
-          "value": "CT",
-          "label": "Connecticut",
-          "tokens": {
-            "STATEFP": "09"
-          }
-        },
-        {
-          "value": "DE",
-          "label": "Delaware",
-          "tokens": {
-            "STATEFP": "10"
-          }
-        },
-        {
-          "value": "DC",
-          "label": "District of Columbia",
-          "tokens": {
-            "STATEFP": "11"
-          }
-        },
-        {
-          "value": "FL",
-          "label": "Florida",
-          "tokens": {
-            "STATEFP": "12"
-          }
-        },
-        {
-          "value": "GA",
-          "label": "Georgia",
-          "tokens": {
-            "STATEFP": "13"
-          }
-        },
-        {
-          "value": "HI",
-          "label": "Hawaii",
-          "tokens": {
-            "STATEFP": "15"
-          }
-        },
-        {
-          "value": "ID",
-          "label": "Idaho",
-          "tokens": {
-            "STATEFP": "16"
-          }
-        },
-        {
-          "value": "IL",
-          "label": "Illinois",
-          "tokens": {
-            "STATEFP": "17"
-          }
-        },
-        {
-          "value": "IN",
-          "label": "Indiana",
-          "tokens": {
-            "STATEFP": "18"
-          }
-        },
-        {
-          "value": "IA",
-          "label": "Iowa",
-          "tokens": {
-            "STATEFP": "19"
-          }
-        },
-        {
-          "value": "KS",
-          "label": "Kansas",
-          "tokens": {
-            "STATEFP": "20"
-          }
-        },
-        {
-          "value": "KY",
-          "label": "Kentucky",
-          "tokens": {
-            "STATEFP": "21"
-          }
-        },
-        {
-          "value": "LA",
-          "label": "Louisiana",
-          "tokens": {
-            "STATEFP": "22"
-          }
-        },
-        {
-          "value": "ME",
-          "label": "Maine",
-          "tokens": {
-            "STATEFP": "23"
-          }
-        },
-        {
-          "value": "MD",
-          "label": "Maryland",
-          "tokens": {
-            "STATEFP": "24"
-          }
-        },
-        {
-          "value": "MA",
-          "label": "Massachusetts",
-          "tokens": {
-            "STATEFP": "25"
-          }
-        },
-        {
-          "value": "MI",
-          "label": "Michigan",
-          "tokens": {
-            "STATEFP": "26"
-          }
-        },
-        {
-          "value": "MN",
-          "label": "Minnesota",
-          "tokens": {
-            "STATEFP": "27"
-          }
-        },
-        {
-          "value": "MS",
-          "label": "Mississippi",
-          "tokens": {
-            "STATEFP": "28"
-          }
-        },
-        {
-          "value": "MO",
-          "label": "Missouri",
-          "tokens": {
-            "STATEFP": "29"
-          }
-        },
-        {
-          "value": "MT",
-          "label": "Montana",
-          "tokens": {
-            "STATEFP": "30"
-          }
-        },
-        {
-          "value": "NE",
-          "label": "Nebraska",
-          "tokens": {
-            "STATEFP": "31"
-          }
-        },
-        {
-          "value": "NV",
-          "label": "Nevada",
-          "tokens": {
-            "STATEFP": "32"
-          }
-        },
-        {
-          "value": "NH",
-          "label": "New Hampshire",
-          "tokens": {
-            "STATEFP": "33"
-          }
-        },
-        {
-          "value": "NJ",
-          "label": "New Jersey",
-          "tokens": {
-            "STATEFP": "34"
-          }
-        },
-        {
-          "value": "NM",
-          "label": "New Mexico",
-          "tokens": {
-            "STATEFP": "35"
-          }
-        },
-        {
-          "value": "NY",
-          "label": "New York",
-          "tokens": {
-            "STATEFP": "36"
-          }
-        },
-        {
-          "value": "NC",
-          "label": "North Carolina",
-          "tokens": {
-            "STATEFP": "37"
-          }
-        },
-        {
-          "value": "ND",
-          "label": "North Dakota",
-          "tokens": {
-            "STATEFP": "38"
-          }
-        },
-        {
-          "value": "OH",
-          "label": "Ohio",
-          "tokens": {
-            "STATEFP": "39"
-          }
-        },
-        {
-          "value": "OK",
-          "label": "Oklahoma",
-          "tokens": {
-            "STATEFP": "40"
-          }
-        },
-        {
-          "value": "OR",
-          "label": "Oregon",
-          "tokens": {
-            "STATEFP": "41"
-          }
-        },
-        {
-          "value": "PA",
-          "label": "Pennsylvania",
-          "tokens": {
-            "STATEFP": "42"
-          }
-        },
-        {
-          "value": "RI",
-          "label": "Rhode Island",
-          "tokens": {
-            "STATEFP": "44"
-          }
-        },
-        {
-          "value": "SC",
-          "label": "South Carolina",
-          "tokens": {
-            "STATEFP": "45"
-          }
-        },
-        {
-          "value": "SD",
-          "label": "South Dakota",
-          "tokens": {
-            "STATEFP": "46"
-          }
-        },
-        {
-          "value": "TN",
-          "label": "Tennessee",
-          "tokens": {
-            "STATEFP": "47"
-          }
-        },
-        {
-          "value": "TX",
-          "label": "Texas",
-          "tokens": {
-            "STATEFP": "48"
-          }
-        },
-        {
-          "value": "UT",
-          "label": "Utah",
-          "tokens": {
-            "STATEFP": "49"
-          }
-        },
-        {
-          "value": "VT",
-          "label": "Vermont",
-          "tokens": {
-            "STATEFP": "50"
-          }
-        },
-        {
-          "value": "VA",
-          "label": "Virginia",
-          "tokens": {
-            "STATEFP": "51"
-          }
-        },
-        {
-          "value": "WA",
-          "label": "Washington",
-          "tokens": {
-            "STATEFP": "53"
-          }
-        },
-        {
-          "value": "WV",
-          "label": "West Virginia",
-          "tokens": {
-            "STATEFP": "54"
-          }
-        },
-        {
-          "value": "WI",
-          "label": "Wisconsin",
-          "tokens": {
-            "STATEFP": "55"
-          }
-        },
-        {
-          "value": "WY",
-          "label": "Wyoming",
-          "tokens": {
-            "STATEFP": "56"
-          }
-        }
-      ]
     }
   ],
   "statewide": {
-    "label": "Statewide",
-    "kind_label": "State",
-    "description": "Every project in the chosen state",
-    "aoi": "SELECT DISTINCT h0, h8 FROM (SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites/hex/h0=*/data_0.parquet') WHERE state_id = '{{STATE}}' AND {{ALM_SET}} UNION ALL SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/wcb-approved-projects/hex/h0=*/data_0.parquet') WHERE '{{STATE}}' = 'CA' AND {{WCB_SET}})",
-    "aoi10": "SELECT DISTINCT h0, h8, h10 FROM (SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites/hex/h0=*/data_0.parquet') WHERE state_id = '{{STATE}}' AND {{ALM_SET}} UNION ALL SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/wcb-approved-projects/hex/h0=*/data_0.parquet') WHERE '{{STATE}}' = 'CA' AND {{WCB_SET}})"
+    "label": "United States",
+    "kind_label": "Nationwide",
+    "description": "Every project of the chosen set in the United States",
+    "aoi": "SELECT DISTINCT h0, h8 FROM (SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites/hex/h0=*/data_0.parquet') WHERE {{ALM_SET}} UNION ALL SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/wcb-approved-projects/hex/h0=*/data_0.parquet') WHERE {{WCB_SET}})",
+    "aoi10": "SELECT DISTINCT h0, h8, h10 FROM (SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites/hex/h0=*/data_0.parquet') WHERE {{ALM_SET}} UNION ALL SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/wcb-approved-projects/hex/h0=*/data_0.parquet') WHERE {{WCB_SET}})"
   },
   "area_sources": [
     {
@@ -906,7 +540,7 @@
       "compare_with": false
     }
   ],
-  "default_mode": "state",
+  "default_mode": "states",
   "overview": "projects",
   "themes": [
     "climate",
@@ -918,31 +552,34 @@
   ],
   "jurisdictions": [
     {
+      "id": "states",
+      "label": "State",
+      "singular": "State",
+      "description": "Click a state on the map; the report covers its projects",
+      "aoi": "SELECT DISTINCT h0, h8 FROM (SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites/hex/h0=*/data_0.parquet') WHERE state_id = '{{ID}}' AND {{ALM_SET}} UNION ALL SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/wcb-approved-projects/hex/h0=*/data_0.parquet') WHERE '{{ID}}' = 'CA' AND {{WCB_SET}})",
+      "aoi10": "SELECT DISTINCT h0, h8, h10 FROM (SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites/hex/h0=*/data_0.parquet') WHERE state_id = '{{ID}}' AND {{ALM_SET}} UNION ALL SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/wcb-approved-projects/hex/h0=*/data_0.parquet') WHERE '{{ID}}' = 'CA' AND {{WCB_SET}})",
+      "list": "SELECT STUSPS AS id, NAME AS name, ST_XMin(geom) AS xmin, ST_YMin(geom) AS ymin, ST_XMax(geom) AS xmax, ST_YMax(geom) AS ymax FROM read_parquet('s3://public-census/census-2024/state.parquet') WHERE STATEFP < '60' ORDER BY NAME",
+      "boundary": {
+        "url": "https://s3-west.nrp-nautilus.io/public-census/census-2024/state.pmtiles",
+        "source_layer": "state",
+        "id_prop": "STUSPS",
+        "name_prop": "NAME"
+      }
+    },
+    {
       "id": "county",
       "label": "Counties",
       "singular": "County",
       "multiple": true,
-      "description": "One or more counties in the chosen state; the report covers the projects' land inside them",
-      "aoi": "SELECT DISTINCT h0, h8 FROM (SELECT DISTINCT p.h0, p.h8, p.h10 FROM (SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites/hex/h0=*/data_0.parquet') WHERE state_id = '{{STATE}}' AND {{ALM_SET}} UNION ALL SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/wcb-approved-projects/hex/h0=*/data_0.parquet') WHERE '{{STATE}}' = 'CA' AND {{WCB_SET}}) p SEMI JOIN read_parquet('s3://public-census/census-2024/tract/hex/h0=*/data_0.parquet') t ON t.h0 = p.h0 AND t.h10 = p.h10 AND left(t.GEOID, 5) = '{{ID}}')",
-      "aoi10": "SELECT DISTINCT p.h0, p.h8, p.h10 FROM (SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites/hex/h0=*/data_0.parquet') WHERE state_id = '{{STATE}}' AND {{ALM_SET}} UNION ALL SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/wcb-approved-projects/hex/h0=*/data_0.parquet') WHERE '{{STATE}}' = 'CA' AND {{WCB_SET}}) p SEMI JOIN read_parquet('s3://public-census/census-2024/tract/hex/h0=*/data_0.parquet') t ON t.h0 = p.h0 AND t.h10 = p.h10 AND left(t.GEOID, 5) = '{{ID}}'",
-      "list": "SELECT GEOID AS id, NAMELSAD AS name, ST_XMin(geom) AS xmin, ST_YMin(geom) AS ymin, ST_XMax(geom) AS xmax, ST_YMax(geom) AS ymax FROM read_parquet('s3://public-census/census-2024/county.parquet') WHERE STATEFP = '{{STATEFP}}' ORDER BY NAME",
-      "list_params": true,
+      "description": "Click one or more counties on the map; the report covers the projects' land inside them",
+      "aoi": "SELECT DISTINCT h0, h8 FROM (SELECT DISTINCT p.h0, p.h8, p.h10 FROM (SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites/hex/h0=*/data_0.parquet') WHERE {{ALM_SET}} UNION ALL SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/wcb-approved-projects/hex/h0=*/data_0.parquet') WHERE {{WCB_SET}}) p SEMI JOIN (SELECT DISTINCT h0, h10 FROM read_parquet('s3://public-census/census-2024/tract/hex/h0=*/data_0.parquet') WHERE left(GEOID, 5) = '{{ID}}') t ON t.h0 = p.h0 AND t.h10 = p.h10)",
+      "aoi10": "SELECT DISTINCT p.h0, p.h8, p.h10 FROM (SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites/hex/h0=*/data_0.parquet') WHERE {{ALM_SET}} UNION ALL SELECT h0, h8, h10 FROM read_parquet('s3://public-tpl/wcb-approved-projects/hex/h0=*/data_0.parquet') WHERE {{WCB_SET}}) p SEMI JOIN (SELECT DISTINCT h0, h10 FROM read_parquet('s3://public-census/census-2024/tract/hex/h0=*/data_0.parquet') WHERE left(GEOID, 5) = '{{ID}}') t ON t.h0 = p.h0 AND t.h10 = p.h10",
+      "list": "SELECT c.GEOID AS id, c.NAMELSAD || ', ' || s.STUSPS AS name, ST_XMin(c.geom) AS xmin, ST_YMin(c.geom) AS ymin, ST_XMax(c.geom) AS xmax, ST_YMax(c.geom) AS ymax FROM read_parquet('s3://public-census/census-2024/county.parquet') c JOIN read_parquet('s3://public-census/census-2024/state.parquet') s USING (STATEFP) WHERE c.STATEFP < '60' ORDER BY s.STUSPS, c.NAME",
       "boundary": {
         "url": "https://s3-west.nrp-nautilus.io/public-census/census-2024/county.pmtiles",
         "source_layer": "county",
         "id_prop": "GEOID",
-        "name_prop": "NAMELSAD",
-        "filter": [
-          "==",
-          [
-            "to-number",
-            [
-              "get",
-              "STATEFP"
-            ]
-          ],
-          "{{STATEFP}}"
-        ]
+        "name_prop": "NAMELSAD"
       }
     },
     {
@@ -952,7 +589,7 @@
       "description": "One Conservation Almanac site: its details, funding and land",
       "aoi": "SELECT DISTINCT h0, h8 FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites/hex/h0=*/data_0.parquet') WHERE tpl_id = {{ID}}",
       "aoi10": "SELECT DISTINCT h0, h8, h10 FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites/hex/h0=*/data_0.parquet') WHERE tpl_id = {{ID}}",
-      "list": "SELECT tpl_id AS id, COALESCE(NULLIF(site, ''), 'Site ' || tpl_id) || COALESCE(' (' || year || ')', '') AS name, ST_XMin(geom) AS xmin, ST_YMin(geom) AS ymin, ST_XMax(geom) AS xmax, ST_YMax(geom) AS ymax FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites.parquet') WHERE state_id = '{{STATE}}' AND {{ALM_SET}} ORDER BY name",
+      "list": "SELECT tpl_id AS id, COALESCE(NULLIF(site, ''), 'Site ' || tpl_id) || COALESCE(' (' || year || ')', '') AS name, ST_XMin(geom) AS xmin, ST_YMin(geom) AS ymin, ST_XMax(geom) AS xmax, ST_YMax(geom) AS ymax FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites.parquet') WHERE {{ALM_SET}} AND '{{ALL}}' = '0' ORDER BY name",
       "list_params": true,
       "boundary": {
         "url": "https://s3-west.nrp-nautilus.io/public-tpl/conservation-almanac-2024-sites.pmtiles",
@@ -960,38 +597,30 @@
         "id_prop": "tpl_id",
         "name_prop": "site",
         "filter": [
-          "all",
+          "any",
           [
             "==",
             [
-              "get",
-              "state_id"
+              "to-string",
+              "{{ALL}}"
             ],
-            "{{STATE}}"
+            "1"
           ],
           [
-            "any",
+            "in",
             [
-              "==",
-              "{{ALL}}",
-              1
-            ],
-            [
-              "in",
+              "concat",
+              ",",
               [
-                "concat",
-                ",",
+                "to-string",
                 [
-                  "to-string",
-                  [
-                    "get",
-                    "tpl_id"
-                  ]
-                ],
-                ","
+                  "get",
+                  "tpl_id"
+                ]
               ],
-              "{{TPL_IDS}}"
-            ]
+              ","
+            ],
+            "{{TPL_IDS}}"
           ]
         ],
         "style": {
@@ -1007,7 +636,7 @@
       "description": "One California Wildlife Conservation Board project (California only)",
       "aoi": "SELECT DISTINCT h0, h8 FROM read_parquet('s3://public-tpl/wcb-approved-projects/hex/h0=*/data_0.parquet') WHERE ProjectID = '{{ID}}'",
       "aoi10": "SELECT DISTINCT h0, h8, h10 FROM read_parquet('s3://public-tpl/wcb-approved-projects/hex/h0=*/data_0.parquet') WHERE ProjectID = '{{ID}}'",
-      "list": "SELECT ProjectID AS id, ProjName || COALESCE(' (' || year(dtmBoardAp) || ')', '') AS name, ST_XMin(Shape) AS xmin, ST_YMin(Shape) AS ymin, ST_XMax(Shape) AS xmax, ST_YMax(Shape) AS ymax FROM read_parquet('s3://public-tpl/wcb-approved-projects.parquet') WHERE '{{STATE}}' = 'CA' AND {{WCB_SET}} ORDER BY name",
+      "list": "SELECT ProjectID AS id, ProjName || COALESCE(' (' || year(dtmBoardAp) || ')', '') AS name, ST_XMin(Shape) AS xmin, ST_YMin(Shape) AS ymin, ST_XMax(Shape) AS xmax, ST_YMax(Shape) AS ymax FROM read_parquet('s3://public-tpl/wcb-approved-projects.parquet') WHERE {{WCB_SET}} ORDER BY name",
       "list_params": true,
       "boundary": {
         "url": "https://s3-west.nrp-nautilus.io/public-tpl/wcb-approved-projects.pmtiles",
@@ -1015,35 +644,30 @@
         "id_prop": "ProjectID",
         "name_prop": "ProjName",
         "filter": [
-          "all",
+          "any",
           [
             "==",
-            "{{STATE}}",
-            "CA"
+            [
+              "to-string",
+              "{{ALL}}"
+            ],
+            "1"
           ],
           [
-            "any",
+            "in",
             [
-              "==",
-              "{{ALL}}",
-              1
-            ],
-            [
-              "in",
+              "concat",
+              ",",
               [
-                "concat",
-                ",",
+                "to-string",
                 [
-                  "to-string",
-                  [
-                    "get",
-                    "ProjectID"
-                  ]
-                ],
-                ","
+                  "get",
+                  "ProjectID"
+                ]
               ],
-              "{{WCB_IDS}}"
-            ]
+              ","
+            ],
+            "{{WCB_IDS}}"
           ]
         ],
         "style": {

@@ -23,28 +23,22 @@ ALM_TPL = ("tpl_id IN (SELECT tpl_id FROM read_parquet('s3://public-tpl/conserva
            f"WHERE {names_tpl('owner, manager, easement, comments, site')})")
 WCB_TPL = names_tpl('PrimGrante, ProjName, Comment')
 
-STATES = [("AL","01","Alabama"),("AK","02","Alaska"),("AZ","04","Arizona"),("AR","05","Arkansas"),("CA","06","California"),
-  ("CO","08","Colorado"),("CT","09","Connecticut"),("DE","10","Delaware"),("DC","11","District of Columbia"),("FL","12","Florida"),
-  ("GA","13","Georgia"),("HI","15","Hawaii"),("ID","16","Idaho"),("IL","17","Illinois"),("IN","18","Indiana"),("IA","19","Iowa"),
-  ("KS","20","Kansas"),("KY","21","Kentucky"),("LA","22","Louisiana"),("ME","23","Maine"),("MD","24","Maryland"),
-  ("MA","25","Massachusetts"),("MI","26","Michigan"),("MN","27","Minnesota"),("MS","28","Mississippi"),("MO","29","Missouri"),
-  ("MT","30","Montana"),("NE","31","Nebraska"),("NV","32","Nevada"),("NH","33","New Hampshire"),("NJ","34","New Jersey"),
-  ("NM","35","New Mexico"),("NY","36","New York"),("NC","37","North Carolina"),("ND","38","North Dakota"),("OH","39","Ohio"),
-  ("OK","40","Oklahoma"),("OR","41","Oregon"),("PA","42","Pennsylvania"),("RI","44","Rhode Island"),("SC","45","South Carolina"),
-  ("SD","46","South Dakota"),("TN","47","Tennessee"),("TX","48","Texas"),("UT","49","Utah"),("VT","50","Vermont"),
-  ("VA","51","Virginia"),("WA","53","Washington"),("WV","54","West Virginia"),("WI","55","Wisconsin"),("WY","56","Wyoming")]
-
 ALM_HEX = "read_parquet('s3://public-tpl/conservation-almanac-2024-sites/hex/h0=*/data_0.parquet')"
 WCB_HEX = "read_parquet('s3://public-tpl/wcb-approved-projects/hex/h0=*/data_0.parquet')"
 TRACT_HEX = "read_parquet('s3://public-census/census-2024/tract/hex/h0=*/data_0.parquet')"
-# Project cells of the chosen set in the chosen state (Almanac by its state field; WCB is California only).
-STATE_CELLS = (f"SELECT h0, h8, h10 FROM {ALM_HEX} WHERE state_id = '{{{{STATE}}}}' AND {{{{ALM_SET}}}} "
-               f"UNION ALL SELECT h0, h8, h10 FROM {WCB_HEX} WHERE '{{{{STATE}}}}' = 'CA' AND {{{{WCB_SET}}}}")
-COUNTY_CELLS = (f"SELECT DISTINCT p.h0, p.h8, p.h10 FROM ({STATE_CELLS}) p SEMI JOIN {TRACT_HEX} t "
-                "ON t.h0 = p.h0 AND t.h10 = p.h10 AND left(t.GEOID, 5) = '{{ID}}'")
+# Project cells of the chosen set: everywhere, or in one state (Almanac by its
+# state field; WCB is California only).
+ALL_CELLS = (f"SELECT h0, h8, h10 FROM {ALM_HEX} WHERE {{{{ALM_SET}}}} "
+             f"UNION ALL SELECT h0, h8, h10 FROM {WCB_HEX} WHERE {{{{WCB_SET}}}}")
+STATE_CELLS = (f"SELECT h0, h8, h10 FROM {ALM_HEX} WHERE state_id = '{{{{ID}}}}' AND {{{{ALM_SET}}}} "
+               f"UNION ALL SELECT h0, h8, h10 FROM {WCB_HEX} WHERE '{{{{ID}}}}' = 'CA' AND {{{{WCB_SET}}}}")
+# A county's tract cells first, then the project cells among them.
+COUNTY_TRACTS = f"SELECT DISTINCT h0, h10 FROM {TRACT_HEX} WHERE left(GEOID, 5) = '{{{{ID}}}}'"
+COUNTY_CELLS = (f"SELECT DISTINCT p.h0, p.h8, p.h10 FROM ({ALL_CELLS}) p "
+                f"SEMI JOIN ({COUNTY_TRACTS}) t ON t.h0 = p.h0 AND t.h10 = p.h10")
 
 csv = lambda xs: ',' + ','.join(str(x) for x in xs) + ','
-in_set = lambda prop, token: ["any", ["==", "{{ALL}}", 1],
+in_set = lambda prop, token: ["any", ["==", ["to-string", "{{ALL}}"], "1"],
                               ["in", ["concat", ",", ["to-string", ["get", prop]], ","], token]]
 
 app = {
@@ -54,17 +48,17 @@ app = {
   "project_url": "https://github.com/boettiger-lab/tpl",
   "view": {"center": [-98.5, 39.5], "zoom": 3.6},
   "intro": ("<h2>Trust for Public Land projects</h2>"
-            "<p>Choose a state, then look at the whole state, one or more counties, or an area you draw or upload. "
+            "<p>Click a state on the map, or switch to counties and click one or more, or draw or upload an area. "
             "The report summarises the projects in that area (how many, how many acres, what funded them) and then "
             "describes the land under the union of their footprints: climate risk, biodiversity and the communities around it. "
-            "Choose <b>One project</b> and click a footprint on the map, or open a project from the table, for that project's details.</p>"
+            "Click a project footprint on the map, or open a project from the table, for that project's details.</p>"
             "<p>Projects are Conservation Almanac sites and California Wildlife Conservation Board (WCB) projects. "
             "The <b>Projects</b> setting switches between TPL projects and every project in both sources.</p>"
             "<p class=\"tile-note\"><b>Prototype.</b> The public Almanac has no field that marks a TPL project. Here a TPL project is "
             "a site whose funding records (sponsor, program, data provider or source), owner, manager, easement holder, notes or name name the Trust for Public Land "
             "in any of its spellings, and a WCB project whose grantee, name or notes do. That finds 444 Almanac sites and 25 WCB projects. "
             "Every number comes from fixed SQL; open “Method &amp; SQL” under any panel to read it.</p>"),
-  "labels": {"area": "Area", "sections": "Report sections", "place_hint": "Click a project footprint on the map"},
+  "labels": {"area": "Area", "sections": "Report sections", "place_hint": "Click an area on the map"},
   "controls": {"collapse": "auto"},
   "params": [
     {"id": "set", "label": "Projects", "token": "SET", "default": "tpl", "options": [
@@ -72,33 +66,40 @@ app = {
        "tokens": {"ALM_SET": ALM_TPL, "WCB_SET": WCB_TPL, "ALL": "0",
                   "TPL_IDS": csv(ids["almanac"]), "WCB_IDS": csv(ids["wcb"])}},
       {"value": "all", "label": "All Almanac and WCB projects",
-       "tokens": {"ALM_SET": "TRUE", "WCB_SET": "TRUE", "ALL": "1", "TPL_IDS": ",", "WCB_IDS": ","}}]},
-    {"id": "state", "label": "State", "token": "STATE", "control": "menu", "default": "CA",
-     "options": [{"value": a, "label": n, "tokens": {"STATEFP": f}} for a, f, n in STATES]}
+       "tokens": {"ALM_SET": "TRUE", "WCB_SET": "TRUE", "ALL": "1", "TPL_IDS": ",", "WCB_IDS": ","}}]}
   ],
   "statewide": {
-    "label": "Statewide", "kind_label": "State",
-    "description": "Every project in the chosen state",
-    "aoi": f"SELECT DISTINCT h0, h8 FROM ({STATE_CELLS})",
-    "aoi10": f"SELECT DISTINCT h0, h8, h10 FROM ({STATE_CELLS})"
+    "label": "United States", "kind_label": "Nationwide",
+    "description": "Every project of the chosen set in the United States",
+    "aoi": f"SELECT DISTINCT h0, h8 FROM ({ALL_CELLS})",
+    "aoi10": f"SELECT DISTINCT h0, h8, h10 FROM ({ALL_CELLS})"
   },
   "area_sources": [{"type": "polygon", "label": "Draw or upload an area",
                     "description": "Draw an area on the map or upload a GeoJSON file, and summarise the projects inside it",
                     "kind_label": "Drawn area", "compare_with": False}],
-  "default_mode": "state",
+  "default_mode": "states",
   "overview": "projects",
   "themes": ["climate", "biodiversity", "carbon", "landcover", "parks", "equity"],
   "jurisdictions": [
+    {"id": "states", "label": "State", "singular": "State",
+     "description": "Click a state on the map; the report covers its projects",
+     "aoi": f"SELECT DISTINCT h0, h8 FROM ({STATE_CELLS})",
+     "aoi10": f"SELECT DISTINCT h0, h8, h10 FROM ({STATE_CELLS})",
+     "list": ("SELECT STUSPS AS id, NAME AS name, ST_XMin(geom) AS xmin, ST_YMin(geom) AS ymin, ST_XMax(geom) AS xmax, ST_YMax(geom) AS ymax "
+              "FROM read_parquet('s3://public-census/census-2024/state.parquet') WHERE STATEFP < '60' ORDER BY NAME"),
+     "boundary": {"url": "https://s3-west.nrp-nautilus.io/public-census/census-2024/state.pmtiles",
+                  "source_layer": "state", "id_prop": "STUSPS", "name_prop": "NAME"}},
     {"id": "county", "label": "Counties", "singular": "County", "multiple": True,
-     "description": "One or more counties in the chosen state; the report covers the projects' land inside them",
+     "description": "Click one or more counties on the map; the report covers the projects' land inside them",
      "aoi": f"SELECT DISTINCT h0, h8 FROM ({COUNTY_CELLS})",
      "aoi10": COUNTY_CELLS,
-     "list": ("SELECT GEOID AS id, NAMELSAD AS name, ST_XMin(geom) AS xmin, ST_YMin(geom) AS ymin, ST_XMax(geom) AS xmax, ST_YMax(geom) AS ymax "
-              "FROM read_parquet('s3://public-census/census-2024/county.parquet') WHERE STATEFP = '{{STATEFP}}' ORDER BY NAME"),
-     "list_params": True,
+     "list": ("SELECT c.GEOID AS id, c.NAMELSAD || ', ' || s.STUSPS AS name, ST_XMin(c.geom) AS xmin, ST_YMin(c.geom) AS ymin, "
+              "ST_XMax(c.geom) AS xmax, ST_YMax(c.geom) AS ymax "
+              "FROM read_parquet('s3://public-census/census-2024/county.parquet') c "
+              "JOIN read_parquet('s3://public-census/census-2024/state.parquet') s USING (STATEFP) "
+              "WHERE c.STATEFP < '60' ORDER BY s.STUSPS, c.NAME"),
      "boundary": {"url": "https://s3-west.nrp-nautilus.io/public-census/census-2024/county.pmtiles",
-                  "source_layer": "county", "id_prop": "GEOID", "name_prop": "NAMELSAD",
-                  "filter": ["==", ["to-number", ["get", "STATEFP"]], "{{STATEFP}}"]}},
+                  "source_layer": "county", "id_prop": "GEOID", "name_prop": "NAMELSAD"}},
     {"id": "site", "label": "One project", "singular": "Almanac project",
      "description": "One Conservation Almanac site: its details, funding and land",
      "aoi": f"SELECT DISTINCT h0, h8 FROM {ALM_HEX} WHERE tpl_id = {{{{ID}}}}",
@@ -106,11 +107,11 @@ app = {
      "list": ("SELECT tpl_id AS id, COALESCE(NULLIF(site, ''), 'Site ' || tpl_id) || COALESCE(' (' || year || ')', '') AS name, "
               "ST_XMin(geom) AS xmin, ST_YMin(geom) AS ymin, ST_XMax(geom) AS xmax, ST_YMax(geom) AS ymax "
               "FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites.parquet') "
-              "WHERE state_id = '{{STATE}}' AND {{ALM_SET}} ORDER BY name"),
+              "WHERE {{ALM_SET}} AND '{{ALL}}' = '0' ORDER BY name"),
      "list_params": True,
      "boundary": {"url": "https://s3-west.nrp-nautilus.io/public-tpl/conservation-almanac-2024-sites.pmtiles",
                   "source_layer": "conservation-almanac-2024-sites", "id_prop": "tpl_id", "name_prop": "site",
-                  "filter": ["all", ["==", ["get", "state_id"], "{{STATE}}"], in_set("tpl_id", "{{TPL_IDS}}")],
+                  "filter": in_set("tpl_id", "{{TPL_IDS}}"),
                   "style": {"selected": "#c2410c", "selected_width": 2}}},
     {"id": "wcb", "label": "One WCB project", "singular": "WCB project",
      "description": "One California Wildlife Conservation Board project (California only)",
@@ -119,11 +120,11 @@ app = {
      "list": ("SELECT ProjectID AS id, ProjName || COALESCE(' (' || year(dtmBoardAp) || ')', '') AS name, "
               "ST_XMin(Shape) AS xmin, ST_YMin(Shape) AS ymin, ST_XMax(Shape) AS xmax, ST_YMax(Shape) AS ymax "
               "FROM read_parquet('s3://public-tpl/wcb-approved-projects.parquet') "
-              "WHERE '{{STATE}}' = 'CA' AND {{WCB_SET}} ORDER BY name"),
+              "WHERE {{WCB_SET}} ORDER BY name"),
      "list_params": True,
      "boundary": {"url": "https://s3-west.nrp-nautilus.io/public-tpl/wcb-approved-projects.pmtiles",
                   "source_layer": "wcb-approved-projects", "id_prop": "ProjectID", "name_prop": "ProjName",
-                  "filter": ["all", ["==", "{{STATE}}", "CA"], in_set("ProjectID", "{{WCB_IDS}}")],
+                  "filter": in_set("ProjectID", "{{WCB_IDS}}"),
                   "style": {"selected": "#c2410c", "selected_width": 2}}}
   ],
   "overlays": [

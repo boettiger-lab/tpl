@@ -1,0 +1,29 @@
+{
+  "label": "Ballot measures",
+  "color": "#6a1b9a",
+  "blurb": "Conservation finance measures that voters decided in the places where the projects lie: bonds, property and sales taxes and other funding for land, parks and water.",
+  "queries": {
+    "measures": { "file": "measures.sql" },
+    "by_period": { "file": "by_period.sql" },
+    "by_mechanism": { "file": "by_mechanism.sql" }
+  },
+  "headlines": [
+    { "query": "measures", "field": "n_measures", "label": "Ballot measures", "format": "int",
+      "detail_field": "n_passed", "detail_format": "int", "detail_template": "{} passed", "compare": true },
+    { "query": "measures", "field": "pass_rate", "label": "Passed", "format": "pct", "compare": true },
+    { "query": "measures", "field": "funds_approved", "label": "Conservation funds approved", "format": "usd", "compare": true,
+      "note": "Each measure's whole approved amount, not only what reached these projects" },
+    { "query": "measures", "field": "funds_at_stake", "label": "Conservation funds on the ballot", "format": "usd" }
+  ],
+  "charts": [
+    { "query": "by_period", "title": "Measures by election period", "category": "period", "stacked": true, "format": "int",
+      "series": [ { "field": "passed", "label": "Passed", "color": "#6a1b9a" },
+                  { "field": "failed", "label": "Failed", "color": "#c9b3d6" } ] },
+    { "query": "by_mechanism", "title": "Measures by finance mechanism", "category": "mechanism", "stacked": true, "format": "int",
+      "series": [ { "field": "passed", "label": "Passed", "color": "#6a1b9a" },
+                  { "field": "failed", "label": "Failed", "color": "#c9b3d6" } ] },
+    { "type": "measure-table", "query": "measures", "title": "Ballot measures covering the project land",
+      "subtitle": "Most recent first", "limit": 60, "wide": true }
+  ],
+  "method": "Trust for Public Land LandVote: conservation ballot measures from 1988 to 2025 in 47 states, each with its jurisdiction's boundary (Census TIGER 2024). A measure counts here when its jurisdiction (a state, county, city or town, or special district) covers any of the area's project land, matched on resolution-8 H3 cells (about 74 ha); a statewide measure therefore counts for every project in its state. Measures that span several places are counted once. Passed includes measures passed with conditions. Funds are the conservation share of each measure as a whole, not the part that went to these projects. The Years setting filters measures by election year. LandVote places about 400 special-district measures only by their county, so those count for any project in that county."
+}

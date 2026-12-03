@@ -1,0 +1,657 @@
+{
+ "generated": "2026-12-03T03:57:52.004Z",
+ "results": {
+  "projects": {
+   "projects": [
+    {
+     "source": "WCB",
+     "kind": "wcb",
+     "id": "2023256",
+     "name": "Rancho Canada Larga",
+     "state": "CA",
+     "county": "Ventura County",
+     "year": 2025,
+     "ptype": "Fee purchase",
+     "holder": "Trust for Public Land",
+     "acres": 6475,
+     "share": 1,
+     "acres_in": 6475,
+     "funding": 14770000,
+     "funding_in": 14770000,
+     "duplicate": false,
+     "n_projects": 5,
+     "n_almanac": 0,
+     "n_wcb": 5,
+     "n_duplicate": 0,
+     "total_acres": 10470,
+     "total_funding": 38215000,
+     "first_year": 2022,
+     "last_year": 2025,
+     "footprint_acres": 12326.398860233809,
+     "years": "2022–2025"
+    },
+    {
+     "source": "WCB",
+     "kind": "wcb",
+     "id": "2021188",
+     "name": "Trinity Alps Forest Restoration",
+     "state": "CA",
+     "county": "Multiple",
+     "year": 2022,
+     "ptype": "Restoration grant",
+     "holder": "Trust for Public Land",
+     "acres": 3500,
+     "share": 1,
+     "acres_in": 3500,
+     "funding": 1835000,
+     "funding_in": 1835000,
+     "duplicate": false,
+     "n_projects": 5,
+     "n_almanac": 0,
+     "n_wcb": 5,
+     "n_duplicate": 0,
+     "total_acres": 10470,
+     "total_funding": 38215000,
+     "first_year": 2022,
+     "last_year": 2025,
+     "footprint_acres": 12326.398860233809,
+     "years": "2022–2025"
+    },
+    {
+     "source": "WCB",
+     "kind": "wcb",
+     "id": "2020073",
+     "name": "Genga/Banning Ranch",
+     "state": "CA",
+     "county": "Orange County",
+     "year": 2022,
+     "ptype": "Fee purchase",
+     "holder": "Trust for Public Land",
+     "acres": 385,
+     "share": 1,
+     "acres_in": 385,
+     "funding": 15610000,
+     "funding_in": 15610000,
+     "duplicate": false,
+     "n_projects": 5,
+     "n_almanac": 0,
+     "n_wcb": 5,
+     "n_duplicate": 0,
+     "total_acres": 10470,
+     "total_funding": 38215000,
+     "first_year": 2022,
+     "last_year": 2025,
+     "footprint_acres": 12326.398860233809,
+     "years": "2022–2025"
+    },
+    {
+     "source": "WCB",
+     "kind": "wcb",
+     "id": "2023218",
+     "name": "Tiburon Ridge (Martha)",
+     "state": "CA",
+     "county": "Marin County",
+     "year": 2024,
+     "ptype": "Fee purchase",
+     "holder": "Trust For Public Land",
+     "acres": 110,
+     "share": 1,
+     "acres_in": 110,
+     "funding": 5550000,
+     "funding_in": 5550000,
+     "duplicate": false,
+     "n_projects": 5,
+     "n_almanac": 0,
+     "n_wcb": 5,
+     "n_duplicate": 0,
+     "total_acres": 10470,
+     "total_funding": 38215000,
+     "first_year": 2022,
+     "last_year": 2025,
+     "footprint_acres": 12326.398860233809,
+     "years": "2022–2025"
+    },
+    {
+     "source": "WCB",
+     "kind": "wcb",
+     "id": "2024039",
+     "name": "Trinity Alps Forest Restoration, Augmentation",
+     "state": "CA",
+     "county": "Multiple",
+     "year": 2024,
+     "ptype": "Restoration grant",
+     "holder": "Trust for Public Land",
+     "acres": 0,
+     "share": 1,
+     "acres_in": 0,
+     "funding": 450000,
+     "funding_in": 450000,
+     "duplicate": false,
+     "n_projects": 5,
+     "n_almanac": 0,
+     "n_wcb": 5,
+     "n_duplicate": 0,
+     "total_acres": 10470,
+     "total_funding": 38215000,
+     "first_year": 2022,
+     "last_year": 2025,
+     "footprint_acres": 12326.398860233809,
+     "years": "2022–2025"
+    }
+   ],
+   "by_decade": [
+    {
+     "decade": "2020s",
+     "almanac_acres": 0,
+     "wcb_acres": 10470,
+     "projects": 5
+    }
+   ],
+   "by_type": [
+    {
+     "ptype": "Fee purchase",
+     "projects": 3,
+     "almanac_acres": 0,
+     "wcb_acres": 6970
+    },
+    {
+     "ptype": "Restoration grant",
+     "projects": 2,
+     "almanac_acres": 0,
+     "wcb_acres": 3500
+    }
+   ],
+   "by_funder": [
+    {
+     "funder": "State",
+     "almanac_usd": 0,
+     "wcb_usd": 38215000
+    }
+   ]
+  },
+  "ballot": {
+   "measures": [
+    {
+     "landvote_id": 37,
+     "year": 2024,
+     "date": "2024-11-05",
+     "state": "CA",
+     "jurisdiction": "State",
+     "place": "Statewide",
+     "status": "Pass",
+     "passed": true,
+     "percent_yes": "59.8%",
+     "mechanism": "Bond",
+     "purpose": "Open space, parks, wildlife habitat, watershed protection, trails, recreation, wildfire, equity, flooding, green school yards",
+     "cons_at_stake": 1200000000,
+     "cons_approved": 1200000000,
+     "n_measures": 3,
+     "n_passed": 3,
+     "pass_rate": 1,
+     "funds_approved": 1231190000,
+     "funds_at_stake": 1231190000
+    },
+    {
+     "landvote_id": 140,
+     "year": 2022,
+     "date": "2022-11-08",
+     "state": "CA",
+     "jurisdiction": "County",
+     "place": "Marin County",
+     "status": "Pass",
+     "passed": true,
+     "percent_yes": "78.81%",
+     "mechanism": "Other",
+     "purpose": "Open space",
+     "cons_at_stake": 23000000,
+     "cons_approved": 23000000,
+     "n_measures": 3,
+     "n_passed": 3,
+     "pass_rate": 1,
+     "funds_approved": 1231190000,
+     "funds_at_stake": 1231190000
+    },
+    {
+     "landvote_id": 203,
+     "year": 2022,
+     "date": "2022-06-07",
+     "state": "CA",
+     "jurisdiction": "County",
+     "place": "Marin County",
+     "status": "Pass",
+     "passed": true,
+     "percent_yes": "74.73%",
+     "mechanism": "Sales tax",
+     "purpose": null,
+     "cons_at_stake": 8190000,
+     "cons_approved": 8190000,
+     "n_measures": 3,
+     "n_passed": 3,
+     "pass_rate": 1,
+     "funds_approved": 1231190000,
+     "funds_at_stake": 1231190000
+    }
+   ],
+   "by_period": [
+    {
+     "period": "2020–2024",
+     "passed": 3,
+     "failed": 0,
+     "funds_approved": 1231190000
+    }
+   ],
+   "by_mechanism": [
+    {
+     "mechanism": "Bond",
+     "passed": 1,
+     "failed": 0,
+     "funds_approved": 1200000000
+    },
+    {
+     "mechanism": "Other",
+     "passed": 1,
+     "failed": 0,
+     "funds_approved": 23000000
+    },
+    {
+     "mechanism": "Sales tax",
+     "passed": 1,
+     "failed": 0,
+     "funds_approved": 8190000
+    }
+   ]
+  },
+  "climate": {
+   "heat": [
+    {
+     "bio5_baseline_c": 26.992518232767274,
+     "bio5_increase_c": 2.408296941954858
+    }
+   ],
+   "hazards": [
+    {
+     "land_acres": 12326.398860233809,
+     "fld100_share": 0.027354239350416587,
+     "slr5ft_share": 0.01693938503113527,
+     "burned_share": 0.5569518899088879,
+     "burned_acres": 6865.21114097798,
+     "whp_high_share": 0.2913185698712899
+    }
+   ],
+   "fire_by_year": [
+    {
+     "year": "2015",
+     "wildfire_ac": 0,
+     "rx_burn_ac": 0
+    },
+    {
+     "year": "2016",
+     "wildfire_ac": 0,
+     "rx_burn_ac": 0
+    },
+    {
+     "year": "2017",
+     "wildfire_ac": 6865.211140977982,
+     "rx_burn_ac": 0
+    },
+    {
+     "year": "2018",
+     "wildfire_ac": 0,
+     "rx_burn_ac": 0
+    },
+    {
+     "year": "2019",
+     "wildfire_ac": 0,
+     "rx_burn_ac": 0
+    },
+    {
+     "year": "2020",
+     "wildfire_ac": 0,
+     "rx_burn_ac": 0
+    },
+    {
+     "year": "2021",
+     "wildfire_ac": 0,
+     "rx_burn_ac": 0
+    },
+    {
+     "year": "2022",
+     "wildfire_ac": 0,
+     "rx_burn_ac": 0
+    },
+    {
+     "year": "2023",
+     "wildfire_ac": 0,
+     "rx_burn_ac": 0
+    },
+    {
+     "year": "2024",
+     "wildfire_ac": 0,
+     "rx_burn_ac": 0
+    }
+   ]
+  },
+  "biodiversity": {
+   "mobi": [
+    {
+     "richness": "10 or more species",
+     "acres": 0,
+     "mean_richness": 5.0327682980146795,
+     "max_richness": 8,
+     "frac_high": 0.6144524378945796
+    },
+    {
+     "richness": "5–9 species",
+     "acres": 7573.985830131636,
+     "mean_richness": 5.0327682980146795,
+     "max_richness": 8,
+     "frac_high": 0.6144524378945796
+    },
+    {
+     "richness": "3–4 species",
+     "acres": 480.17329313055046,
+     "mean_richness": 5.0327682980146795,
+     "max_richness": 8,
+     "frac_high": 0.6144524378945796
+    },
+    {
+     "richness": "1–2 species",
+     "acres": 3630.723403268139,
+     "mean_richness": 5.0327682980146795,
+     "max_richness": 8,
+     "frac_high": 0.6144524378945796
+    },
+    {
+     "richness": "None modeled",
+     "acres": 641.5163337034825,
+     "mean_richness": 5.0327682980146795,
+     "max_richness": 8,
+     "frac_high": 0.6144524378945796
+    }
+   ],
+   "critical_habitat": [
+    {
+     "n_ch_species": 6,
+     "n_ch_endangered": 2,
+     "ch_acres": 886.8091761439388,
+     "ch_share": 0.07194389749993192
+    }
+   ],
+   "ch_species": [
+    {
+     "common_name": "California red-legged frog",
+     "scientific_name": "Rana draytonii",
+     "listing": "Threatened",
+     "ch_acres": 341.06176145741375
+    },
+    {
+     "common_name": "Coastal California gnatcatcher",
+     "scientific_name": "Polioptila californica californica",
+     "listing": "Threatened",
+     "ch_acres": 329.92917320652344
+    },
+    {
+     "common_name": "San Diego fairy shrimp",
+     "scientific_name": "Branchinecta sandiegonensis",
+     "listing": "Endangered",
+     "ch_acres": 196.27966746282846
+    },
+    {
+     "common_name": "Northern spotted owl",
+     "scientific_name": "Strix occidentalis caurina",
+     "listing": "Threatened",
+     "ch_acres": 195.0714691221525
+    },
+    {
+     "common_name": "Southwestern willow flycatcher",
+     "scientific_name": "Empidonax traillii extimus",
+     "listing": "Endangered",
+     "ch_acres": 49.30919964258539
+    },
+    {
+     "common_name": "western snowy plover",
+     "scientific_name": "Charadrius nivosus nivosus",
+     "listing": "Threatened",
+     "ch_acres": 12.527985949615179
+    }
+   ]
+  },
+  "carbon": {
+   "carbon": [
+    {
+     "pool": "Manageable",
+     "t": 435310.71512614615,
+     "irrecoverable_t": 91289.38667441736,
+     "vulnerable_t": 215220.68546595005,
+     "manageable_t": 435310.71512614615,
+     "irrecoverable_t_per_acre": 7.406006223677052,
+     "manageable_t_per_acre": 35.31531958863522
+    },
+    {
+     "pool": "Vulnerable",
+     "t": 215220.68546595005,
+     "irrecoverable_t": 91289.38667441736,
+     "vulnerable_t": 215220.68546595005,
+     "manageable_t": 435310.71512614615,
+     "irrecoverable_t_per_acre": 7.406006223677052,
+     "manageable_t_per_acre": 35.31531958863522
+    },
+    {
+     "pool": "Irrecoverable",
+     "t": 91289.38667441736,
+     "irrecoverable_t": 91289.38667441736,
+     "vulnerable_t": 215220.68546595005,
+     "manageable_t": 435310.71512614615,
+     "irrecoverable_t_per_acre": 7.406006223677052,
+     "manageable_t_per_acre": 35.31531958863522
+    }
+   ]
+  },
+  "landcover": {
+   "landcover": [
+    {
+     "cover": "Forest",
+     "acres_2025": 3952.218268541815,
+     "acres_2001": 4472.823938660935,
+     "share_2025": 0.3206304057945148,
+     "share_2001": 0.3628654231764889
+    },
+    {
+     "cover": "Shrubland",
+     "acres_2025": 3817.45906719014,
+     "acres_2001": 5872.552559488624,
+     "share_2025": 0.309697837176569,
+     "share_2001": 0.47642077999228627
+    },
+    {
+     "cover": "Grassland",
+     "acres_2025": 3894.303942838596,
+     "acres_2001": 1305.517134653539,
+     "share_2025": 0.3159320079607358,
+     "share_2001": 0.10591229031743134
+    },
+    {
+     "cover": "Wetlands",
+     "acres_2025": 87.23921783596836,
+     "acres_2001": 103.87920321410333,
+     "share_2025": 0.0070774294118788154,
+     "share_2001": 0.00842737642939885
+    },
+    {
+     "cover": "Farmland",
+     "acres_2025": 0,
+     "acres_2001": 0,
+     "share_2025": 0,
+     "share_2001": 0
+    },
+    {
+     "cover": "Developed",
+     "acres_2025": 550.6185339546281,
+     "acres_2001": 550.7467069984875,
+     "share_2025": 0.04466986183052844,
+     "share_2001": 0.04468026008595673
+    },
+    {
+     "cover": "Open water",
+     "acres_2025": 20.87931721812897,
+     "acres_2001": 20.879317218128975,
+     "share_2025": 0.0016938699984378816,
+     "share_2001": 0.0016938699984378825
+    },
+    {
+     "cover": "Barren or ice",
+     "acres_2025": 3.6805126545334783,
+     "acres_2001": 0,
+     "share_2025": 0.0002985878273343219,
+     "share_2001": 0
+    }
+   ]
+  },
+  "parks": {
+   "parks": [
+    {
+     "park_name": "Salt Marsh Restoration",
+     "overlap_acres": 20.879949407567857,
+     "park_size_acres": 101.63309556,
+     "residents_2018": 3409,
+     "n_parks": 7,
+     "park_share": 0.006129868272149101
+    },
+    {
+     "park_name": "Klamath National Forest",
+     "overlap_acres": 18.37585727933556,
+     "park_size_acres": 1665100.11729651,
+     "residents_2018": 2879,
+     "n_parks": 7,
+     "park_share": 0.006129868272149101
+    },
+    {
+     "park_name": "Talbert Nature Preserve",
+     "overlap_acres": 12.527348468388595,
+     "park_size_acres": 185.69166891999998,
+     "residents_2018": 5532,
+     "n_parks": 7,
+     "park_share": 0.006129868272149101
+    },
+    {
+     "park_name": "Old St. Hilary'S Open Space",
+     "overlap_acres": 11.567180738034498,
+     "park_size_acres": 123.87196122,
+     "residents_2018": 3426,
+     "n_parks": 7,
+     "park_share": 0.006129868272149101
+    },
+    {
+     "park_name": "Sunset Ridge Park",
+     "overlap_acres": 4.176725560574027,
+     "park_size_acres": 13.64594327,
+     "residents_2018": 4278,
+     "n_parks": 7,
+     "park_share": 0.006129868272149101
+    },
+    {
+     "park_name": "Newport Shores Park",
+     "overlap_acres": 4.176447571500569,
+     "park_size_acres": 0.20400383000000002,
+     "residents_2018": 2106,
+     "n_parks": 7,
+     "park_share": 0.006129868272149101
+    },
+    {
+     "park_name": "Tiburon Uplands Nature Preserve",
+     "overlap_acres": 3.8556922578008663,
+     "park_size_acres": 18.83914779,
+     "residents_2018": 113,
+     "n_parks": 7,
+     "park_share": 0.006129868272149101
+    }
+   ],
+   "walk": [
+    {
+     "walk_pop": 17091.46358869121,
+     "walk_low_income_share": 0.10716766683280186
+    }
+   ]
+  },
+  "equity": {
+   "svi": [
+    {
+     "decile": "90–100 (most vulnerable)",
+     "acres": 25.057025090582037,
+     "frac_land": 0.00203279363054026,
+     "svi_pctl": 68.93220492584216,
+     "frac_land_top25": 0.5676604034473726
+    },
+    {
+     "decile": "80–90",
+     "acres": 686.3518933317523,
+     "frac_land": 0.055681460669424795,
+     "svi_pctl": 68.93220492584216,
+     "frac_land_top25": 0.5676604034473726
+    },
+    {
+     "decile": "70–80",
+     "acres": 6539.268124884316,
+     "frac_land": 0.5305092102755687,
+     "svi_pctl": 68.93220492584216,
+     "frac_land_top25": 0.5676604034473726
+    },
+    {
+     "decile": "60–70",
+     "acres": 0,
+     "frac_land": 0,
+     "svi_pctl": 68.93220492584216,
+     "frac_land_top25": 0.5676604034473726
+    },
+    {
+     "decile": "50–60",
+     "acres": 4237.549274226396,
+     "frac_land": 0.34377836724861693,
+     "svi_pctl": 68.93220492584216,
+     "frac_land_top25": 0.5676604034473726
+    },
+    {
+     "decile": "40–50",
+     "acres": 635.7438227126615,
+     "frac_land": 0.05157579516298419,
+     "svi_pctl": 68.93220492584216,
+     "frac_land_top25": 0.5676604034473726
+    },
+    {
+     "decile": "30–40",
+     "acres": 0,
+     "frac_land": 0,
+     "svi_pctl": 68.93220492584216,
+     "frac_land_top25": 0.5676604034473726
+    },
+    {
+     "decile": "20–30",
+     "acres": 25.056620743663675,
+     "frac_land": 0.0020327608272111657,
+     "svi_pctl": 68.93220492584216,
+     "frac_land_top25": 0.5676604034473726
+    },
+    {
+     "decile": "10–20",
+     "acres": 177.37209924443778,
+     "frac_land": 0.01438961218565283,
+     "svi_pctl": 68.93220492584216,
+     "frac_land_top25": 0.5676604034473726
+    },
+    {
+     "decile": "0–10 (least vulnerable)",
+     "acres": 0,
+     "frac_land": 0,
+     "svi_pctl": 68.93220492584216,
+     "frac_land_top25": 0.5676604034473726
+    }
+   ],
+   "people": [
+    {
+     "pop_near": 41985.08716294761,
+     "income_near": 132419.7609084859
+    }
+   ]
+  }
+ }
+}

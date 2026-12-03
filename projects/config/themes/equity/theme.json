@@ -1,0 +1,26 @@
+{
+  "label": "Communities",
+  "color": "#7b3fa0",
+  "blurb": "Social vulnerability of the neighbourhoods the projects lie in, and the people who live near them.",
+  "queries": {
+    "svi": { "file": "svi.sql" },
+    "people": { "file": "people.sql" }
+  },
+  "headlines": [
+    { "query": "svi", "field": "svi_pctl", "label": "Social vulnerability percentile", "format": "num1", "compare": true,
+      "note": "Area-weighted national tract rank of the project land" },
+    { "query": "svi", "field": "frac_land_top25", "label": "Project land in highly vulnerable tracts", "format": "pct", "compare": true,
+      "note": "Tracts in the most vulnerable quarter nationally" },
+    { "query": "people", "field": "pop_near", "label": "Residents near the projects", "format": "compact",
+      "note": "Within about 1.5 km" },
+    { "query": "people", "field": "income_near", "label": "Their median household income", "format": "usd",
+      "note": "Population-weighted mean of block-group medians" }
+  ],
+  "charts": [
+    { "query": "svi", "title": "Project land by social vulnerability", "subtitle": "Share of project land in tracts of each national SVI decile",
+      "category": "decile", "format": "pct", "wide": true,
+      "series": [ { "field": "frac_land", "label": "Share of project land", "color": "#7b3fa0" } ],
+      "compare": { "field": "frac_land" } }
+  ],
+  "method": "Social vulnerability is the CDC/ATSDR Social Vulnerability Index 2022 overall percentile rank (RPL_THEMES) among all US tracts. Each resolution-10 cell of project land takes its tract's rank; tracts the CDC could not score are left out. Highly vulnerable tracts are those ranked 75 or higher. Residents near the projects are ACS 2020–2024 block-group populations, spread evenly over each block group's resolution-10 cells and counted on the resolution-8 cells that the projects touch plus one ring of neighbours (about 1.5 km). Income is a population-weighted mean of block-group median household incomes, not a true median."
+}

@@ -6,9 +6,9 @@ A [glen-charts](https://github.com/SchmidtDSE/glen-charts) page, served at <http
 
 ## What it does
 
-- **Projects:** Conservation Almanac 2024 sites and California WCB approved projects. The **Projects** setting picks TPL projects (default) or every project in both sources.
+- **Projects:** Conservation Almanac 2024 sites and California WCB approved projects. The **Projects** setting picks TPL projects (default) or every project in both sources. The **Years** slider keeps projects protected (Almanac year) or approved (WCB board date) in a span of years, on the map and in every section; the full span applies no filter, so projects with no year stay in. A project's own area and its Project tab ignore the years.
 - **Areas:** the whole United States, a state or one or more counties (click them on the map, or search), a drawn or uploaded polygon, or a single Almanac or WCB project.
-- **Report:** a project summary (count, acres, recorded funding, by decade, kind and funder type, and a table of projects) and sections on the union of the project footprints: climate risk, biodiversity, carbon, land cover change (2001–2025), parks and access, and communities. Climate, biodiversity and communities follow the [tpl-cities](https://github.com/boettiger-lab/tpl-cities) US themes. Tiles compare with every project of the same set in the United States.
+- **Report:** a project summary (count, acres, recorded funding, by decade, kind and funder type, and a table of projects) a **Ballot measures** section (TPL LandVote conservation finance measures whose jurisdiction covers any project land, filtered by election year), and sections on the union of the project footprints: climate risk, biodiversity, carbon, land cover change (2001–2025), parks and access, and communities. Climate, biodiversity and communities follow the [tpl-cities](https://github.com/boettiger-lab/tpl-cities) US themes. Tiles compare with every project of the same set in the United States.
 - **Project details:** clicking a project on the map, or its name in the table, opens the **Project** tab: its records (Almanac site and funding, or the WCB record), the fields that name TPL, and a few figures on its land. **Full report on this project** runs the whole report on its footprint. Link to a project with `project=site:<tpl_id>` or `project=wcb:<ProjectID>` in the hash, e.g. `#state?state=CA&project=wcb:2023256`.
 
 ## Which projects are TPL's
@@ -37,7 +37,7 @@ config/themes/<id>/        theme.json + SQL
 data/                      precomputed lists and the nationwide results for the TPL set
 ```
 
-Every theme query starts with the same CTEs: `aoi10` (the area's cells), `alm` and `wcb` (project cells of the set inside the area) and `proj` (their union).
+Every theme query starts with the same CTEs: `aoi10` (the area's cells), `alm` and `wcb` (project cells of the set inside the area) and `proj` (their union). `alm` and `wcb` filter on `{{ALM_PICK}}` and `{{WCB_PICK}}`, which `app/extensions.js` builds from the set's `ALM_SET` / `WCB_SET` rule and the Years range.
 
 ## Precompute
 

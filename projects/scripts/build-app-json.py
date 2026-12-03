@@ -37,6 +37,8 @@ COUNTY_TRACTS = f"SELECT DISTINCT h0, h10 FROM {TRACT_HEX} WHERE left(GEOID, 5) 
 COUNTY_CELLS = (f"SELECT DISTINCT p.h0, p.h8, p.h10 FROM ({ALL_CELLS}) p "
                 f"SEMI JOIN ({COUNTY_TRACTS}) t ON t.h0 = p.h0 AND t.h10 = p.h10")
 
+YEAR_STOPS = [1940, 1960, 1980, 1990, 2000, 2005, 2010] + list(range(2015, 2026))
+
 csv = lambda xs: ',' + ','.join(str(x) for x in xs) + ','
 in_set = lambda prop, token: ["any", ["==", ["to-string", "{{ALL}}"], "1"],
                               ["in", ["concat", ",", ["to-string", ["get", prop]], ","], token]]
@@ -48,9 +50,9 @@ app = {
   "project_url": "https://github.com/boettiger-lab/tpl",
   "view": {"center": [-98.5, 39.5], "zoom": 3.6},
   "intro": ("<h2>Trust for Public Land projects</h2>"
-            "<p>Click a state on the map, or switch to counties and click one or more, or draw or upload an area. "
+            "<p>Click a state on the map, or switch to counties and click one or more, or draw or upload an area. Narrow the projects with the <b>Years</b> slider. "
             "The report summarises the projects in that area (how many, how many acres, what funded them) and then "
-            "describes the land under the union of their footprints: climate risk, biodiversity and the communities around it. "
+            "lists the conservation ballot measures voters decided there, then describes the land under the union of their footprints: climate, biodiversity, carbon, land cover, parks and the communities around it. "
             "Click a project footprint on the map, or open a project from the table, for that project's details.</p>"
             "<p>Projects are Conservation Almanac sites and California Wildlife Conservation Board (WCB) projects. "
             "The <b>Projects</b> setting switches between TPL projects and every project in both sources.</p>"
@@ -66,7 +68,12 @@ app = {
        "tokens": {"ALM_SET": ALM_TPL, "WCB_SET": WCB_TPL, "ALL": "0",
                   "TPL_IDS": csv(ids["almanac"]), "WCB_IDS": csv(ids["wcb"])}},
       {"value": "all", "label": "All Almanac and WCB projects",
-       "tokens": {"ALM_SET": "TRUE", "WCB_SET": "TRUE", "ALL": "1", "TPL_IDS": ",", "WCB_IDS": ","}}]}
+       "tokens": {"ALM_SET": "TRUE", "WCB_SET": "TRUE", "ALL": "1", "TPL_IDS": ",", "WCB_IDS": ","}}]},
+    # Year of protection (Almanac) or board approval (WCB), and election year for
+    # ballot measures. The full span applies no filter, so projects with no year
+    # stay in; app/extensions.js builds the ALM_PICK / WCB_PICK tokens from it.
+    {"id": "years", "label": "Years", "token": "YEAR", "control": "range", "options": YEAR_STOPS,
+     "default": [YEAR_STOPS[0], YEAR_STOPS[-1]], "all_label": "All years"}
   ],
   "statewide": {
     "label": "United States", "kind_label": "Nationwide",
@@ -79,7 +86,7 @@ app = {
                     "kind_label": "Drawn area", "compare_with": False}],
   "default_mode": "states",
   "overview": "projects",
-  "themes": ["climate", "biodiversity", "carbon", "landcover", "parks", "equity"],
+  "themes": ["ballot", "climate", "biodiversity", "carbon", "landcover", "parks", "equity"],
   "jurisdictions": [
     {"id": "states", "label": "State", "singular": "State",
      "description": "Click a state on the map; the report covers its projects",

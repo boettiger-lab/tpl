@@ -5,6 +5,9 @@
 //   - a "Project" tab (an extension view) with one project's records, its
 //     funding, why it counts as a TPL project, and its land at a glance, while
 //     the area's report stays chosen on the Profile tab;
+//   - the ALM_PICK and WCB_PICK tokens: the chosen project set within the
+//     chosen years, which every theme query reads (one project's own area
+//     ignores the years);
 //   - attach(explorer), called by the page once the explorer has started: a
 //     click on a project footprint opens the Project tab instead of choosing
 //     the area under it, and the chosen project is outlined on the map.
@@ -12,7 +15,7 @@
 // The precompute CLI imports this module under Node, so nothing here may touch
 // the document or the map when it loads.
 
-import { jurisdictionAoi } from 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen-charts@v0.23.1/core/engine.js';
+import { jurisdictionAoi, paramTokens } from 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen-charts@v0.23.1/core/engine.js';
 import { fmt, escapeHtml as esc } from 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen-charts@v0.23.1/core/format.js';
 
 const SITES = "read_parquet('s3://public-tpl/conservation-almanac-2024-sites.parquet')";
@@ -211,6 +214,57 @@ async function renderProject(el, { engine, app, explorer: ex }) {
     }
 }
 
+const measureTable = {
+    render(el, chart, rows) {
+        rows = (rows || []).filter(r => r.landvote_id != null);
+        if (!rows.length) { el.innerHTML = '<div class="pt-empty">No LandVote measures cover the project land in these years.</div>'; return; }
+        const limit = chart.limit || 60;
+        el.innerHTML = `
+          <div class="pt-wrap"><table class="pt">
+            <thead><tr><th>Year</th><th>Place</th><th>Level</th><th>Result</th><th>Mechanism</th>
+              <th class="n">Conservation funds</th><th>Purpose</th></tr></thead>
+            <tbody>${rows.slice(0, limit).map(r => `
+              <tr class="${r.passed ? '' : 'dup'}">
+                <td>${esc(r.year ?? '')}</td><td>${esc(r.place ?? '')}, ${esc(r.state ?? '')}</td><td>${esc(r.jurisdiction ?? '')}</td>
+                <td>${esc(r.status ?? '')}${r.percent_yes ? ` <span class="pt-share">(${esc(r.percent_yes)} yes)</span>` : ''}</td>
+                <td>${esc(r.mechanism ?? '')}</td>
+                <td class="n">${fmt(r.passed ? r.cons_approved : r.cons_at_stake, 'usd')}</td>
+                <td class="lv-purpose">${esc(r.purpose ?? '')}</td></tr>`).join('')}
+            </tbody></table></div>
+          <div class="pt-more">Funds are the amount approved, or for a failed measure the amount on the ballot.${rows.length > limit ? ` ${rows.length - limit} more measures not shown; the export lists them all.` : ''}</div>`;
+    },
+    css: `.lv-purpose { min-width: 180px; color: var(--text-2, #555); }`,
+};
+
+// ---- the year range --------------------------------------------------------
+
+const yearSpan = (app, params) => {
+    const p = app.params.find(x => x.id === 'years');
+    const t = paramTokens(app, params);
+    const lo = Number(t.YEAR_MIN), hi = Number(t.YEAR_MAX);
+    const all = lo <= p.options[0] && hi >= p.options[p.options.length - 1];
+    return { lo, hi, all, t };
+};
+// a project's own area (One project, or its Project tab) keeps it whatever the years
+const pick = (setToken, yearExpr) => (aoi, app, params) => {
+    const { lo, hi, all, t } = yearSpan(app, params);
+    const one = aoi?.kind === 'site' || aoi?.kind === 'wcb';
+    return all || one ? `(${t[setToken]})` : `(${t[setToken]}) AND ${yearExpr} BETWEEN ${lo} AND ${hi}`;
+};
+const tokens = {
+    ALM_PICK: pick('ALM_SET', 'year'),
+    WCB_PICK: pick('WCB_SET', 'year(dtmBoardAp)'),
+};
+// the same years on the map's project layers
+const yearFilter = expr => (params, app) => {
+    const { lo, hi, all } = yearSpan(app, params);
+    return all ? null : ['all', ['>=', expr, lo], ['<=', expr, hi]];
+};
+const YEAR_EXPR = {
+    almanac: ['to-number', ['get', 'year'], 0],
+    wcb: ['to-number', ['slice', ['to-string', ['get', 'dtmBoardAp']], 0, 4], 0],
+};
+
 const projectTable = {
     render(el, chart, rows) {
         rows = (rows || []).filter(r => r.id != null);
@@ -274,6 +328,8 @@ export function attach(ex) {
     if (typeof window !== "undefined") window.tplExplorer = ex;   // for tests and the console
     const m = ex.mapView?.map;
     if (!m) return;
+    for (const o of ex.overlays || []) if (YEAR_EXPR[o.id]) o.filter = yearFilter(YEAR_EXPR[o.id]);
+    ex.syncOverlayFilters?.();
     const LAYERS = ['ov-almanac-fill', 'ov-wcb-fill'];
     const hit = point => {
         const layers = LAYERS.filter(l => m.getLayer(l) && m.getLayoutProperty(l, 'visibility') !== 'none');
@@ -313,6 +369,7 @@ export function attach(ex) {
 }
 
 export default {
-    charts: { 'project-table': projectTable },
+    tokens,
+    charts: { 'project-table': projectTable, 'measure-table': measureTable },
     views: [{ id: 'project', label: 'Project', render: renderProject }],
 };

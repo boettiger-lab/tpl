@@ -10,7 +10,7 @@
     ],
     "zoom": 3.6
   },
-  "intro": "<h2>Trust for Public Land projects</h2><p>Click a state on the map, or switch to counties and click one or more, or draw or upload an area. The report summarises the projects in that area (how many, how many acres, what funded them) and then describes the land under the union of their footprints: climate risk, biodiversity and the communities around it. Click a project footprint on the map, or open a project from the table, for that project's details.</p><p>Projects are Conservation Almanac sites and California Wildlife Conservation Board (WCB) projects. The <b>Projects</b> setting switches between TPL projects and every project in both sources.</p><p class=\"tile-note\"><b>Prototype.</b> The public Almanac has no field that marks a TPL project. Here a TPL project is a site whose funding records (sponsor, program, data provider or source), owner, manager, easement holder, notes or name name the Trust for Public Land in any of its spellings, and a WCB project whose grantee, name or notes do. That finds 444 Almanac sites and 25 WCB projects. Every number comes from fixed SQL; open “Method &amp; SQL” under any panel to read it.</p>",
+  "intro": "<h2>Trust for Public Land projects</h2><p>Click a state on the map, or switch to counties and click one or more, or draw or upload an area. Narrow the projects with the <b>Years</b> slider. The report summarises the projects in that area (how many, how many acres, what funded them) and then lists the conservation ballot measures voters decided there, then describes the land under the union of their footprints: climate, biodiversity, carbon, land cover, parks and the communities around it. Click a project footprint on the map, or open a project from the table, for that project's details.</p><p>Projects are Conservation Almanac sites and California Wildlife Conservation Board (WCB) projects. The <b>Projects</b> setting switches between TPL projects and every project in both sources.</p><p class=\"tile-note\"><b>Prototype.</b> The public Almanac has no field that marks a TPL project. Here a TPL project is a site whose funding records (sponsor, program, data provider or source), owner, manager, easement holder, notes or name name the Trust for Public Land in any of its spellings, and a WCB project whose grantee, name or notes do. That finds 444 Almanac sites and 25 WCB projects. Every number comes from fixed SQL; open “Method &amp; SQL” under any panel to read it.</p>",
   "labels": {
     "area": "Area",
     "sections": "Report sections",
@@ -522,6 +522,37 @@
           }
         }
       ]
+    },
+    {
+      "id": "years",
+      "label": "Years",
+      "token": "YEAR",
+      "control": "range",
+      "options": [
+        1940,
+        1960,
+        1980,
+        1990,
+        2000,
+        2005,
+        2010,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "default": [
+        1940,
+        2025
+      ],
+      "all_label": "All years"
     }
   ],
   "statewide": {
@@ -543,6 +574,7 @@
   "default_mode": "states",
   "overview": "projects",
   "themes": [
+    "ballot",
     "climate",
     "biodiversity",
     "carbon",

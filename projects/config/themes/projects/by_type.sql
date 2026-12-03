@@ -5,13 +5,13 @@ alm AS MATERIALIZED (   -- Almanac site cells of the chosen project set inside t
   SELECT DISTINCT s.h0, s.h8, s.h10, s.tpl_id
   FROM read_parquet('s3://public-tpl/conservation-almanac-2024-sites/hex/h0=*/data_0.parquet') s
   JOIN aoi10 a ON s.h0 = a.h0 AND s.h10 = a.h10
-  WHERE {{ALM_SET}}
+  WHERE {{ALM_PICK}}
 ),
 wcb AS MATERIALIZED (   -- WCB project cells of the chosen project set inside the area
   SELECT DISTINCT w.h0, w.h8, w.h10, w.ProjectID
   FROM read_parquet('s3://public-tpl/wcb-approved-projects/hex/h0=*/data_0.parquet') w
   JOIN aoi10 a ON w.h0 = a.h0 AND w.h10 = a.h10
-  WHERE {{WCB_SET}}
+  WHERE {{WCB_PICK}}
 ),
 alm_hit AS (SELECT tpl_id, COUNT(DISTINCT h10) AS cells_in FROM alm GROUP BY tpl_id),
 alm_tot AS (            -- each site's whole footprint, to allocate its acres and funding by the share inside the area

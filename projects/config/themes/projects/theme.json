@@ -3,35 +3,128 @@
   "color": "#2e7d32",
   "blurb": "How many projects lie in the area, how many acres they protect, when, how, and what funded them.",
   "queries": {
-    "projects": { "file": "projects.sql" },
-    "by_decade": { "file": "by_decade.sql" },
-    "by_type": { "file": "by_type.sql" },
-    "by_funder": { "file": "by_funder.sql" }
+    "projects": {
+      "file": "projects.sql"
+    },
+    "by_decade": {
+      "file": "by_decade.sql"
+    },
+    "by_type": {
+      "file": "by_type.sql"
+    },
+    "by_funder": {
+      "file": "by_funder.sql"
+    }
   },
   "headlines": [
-    { "query": "projects", "field": "n_projects", "label": "Projects", "format": "int",
-      "detail_field": "n_wcb", "detail_format": "int", "detail_template": "{} of them WCB projects", "compare": true },
-    { "query": "projects", "field": "total_acres", "label": "Acres protected", "format": "acres",
-      "detail_field": "footprint_acres", "detail_format": "acres", "detail_template": "{} of mapped footprint", "compare": true },
-    { "query": "projects", "field": "total_funding", "label": "Recorded funding", "format": "usd", "compare": true,
-      "note": "Almanac funding transactions plus WCB awards" },
-    { "query": "projects", "field": "years", "label": "Years", "format": "text",
-      "detail_field": "n_duplicate", "detail_format": "int", "detail_template": "WCB duplicates of Almanac sites left out: {}" }
+    {
+      "query": "projects",
+      "field": "n_projects",
+      "label": "Projects",
+      "format": "int",
+      "detail_field": "n_wcb",
+      "detail_format": "int",
+      "detail_template": "{} of them WCB-only projects",
+      "compare": true
+    },
+    {
+      "query": "projects",
+      "field": "total_acres",
+      "label": "Acres protected",
+      "format": "acres",
+      "detail_field": "recorded_acres",
+      "detail_format": "acres",
+      "compare": true,
+      "note": "Mapped footprint, each acre counted once",
+      "detail_template": "{} recorded"
+    },
+    {
+      "query": "projects",
+      "field": "total_funding",
+      "label": "Recorded funding",
+      "format": "usd",
+      "compare": true,
+      "note": "Almanac funding transactions plus WCB awards"
+    },
+    {
+      "query": "projects",
+      "field": "years",
+      "label": "Years",
+      "format": "text",
+      "detail_field": "n_merged",
+      "detail_format": "int",
+      "detail_template": "WCB board actions merged into other projects: {}"
+    }
   ],
   "charts": [
-    { "type": "project-table", "query": "projects", "title": "Projects in this area",
-      "subtitle": "Largest first by acres inside the area. Open a project for its details.", "limit": 40, "wide": true },
-    { "query": "by_decade", "title": "Acres protected by decade", "subtitle": "Almanac year of protection, or WCB board approval",
-      "category": "decade", "stacked": true, "format": "acres",
-      "series": [ { "field": "almanac_acres", "label": "Almanac", "color": "#2e7d32" },
-                  { "field": "wcb_acres", "label": "WCB", "color": "#1565c0" } ] },
-    { "query": "by_type", "title": "Acres by kind of protection", "category": "ptype", "stacked": true, "format": "acres",
-      "series": [ { "field": "almanac_acres", "label": "Almanac", "color": "#2e7d32" },
-                  { "field": "wcb_acres", "label": "WCB", "color": "#1565c0" } ] },
-    { "query": "by_funder", "title": "Recorded funding by funder type", "subtitle": "WCB awards count as state funding",
-      "category": "funder", "stacked": true, "format": "usd", "wide": true,
-      "series": [ { "field": "almanac_usd", "label": "Almanac transactions", "color": "#2e7d32" },
-                  { "field": "wcb_usd", "label": "WCB awards", "color": "#1565c0" } ] }
+    {
+      "type": "project-table",
+      "query": "projects",
+      "title": "Projects in this area",
+      "subtitle": "Largest first by acres inside the area. Open a project for its details.",
+      "limit": 40,
+      "wide": true
+    },
+    {
+      "query": "by_decade",
+      "title": "Mapped acres by decade",
+      "subtitle": "Almanac year of protection, or WCB board approval",
+      "category": "decade",
+      "stacked": true,
+      "format": "acres",
+      "series": [
+        {
+          "field": "almanac_acres",
+          "label": "Almanac",
+          "color": "#2e7d32"
+        },
+        {
+          "field": "wcb_acres",
+          "label": "WCB",
+          "color": "#1565c0"
+        }
+      ]
+    },
+    {
+      "query": "by_type",
+      "title": "Mapped acres by kind of protection",
+      "category": "ptype",
+      "stacked": true,
+      "format": "acres",
+      "series": [
+        {
+          "field": "almanac_acres",
+          "label": "Almanac",
+          "color": "#2e7d32"
+        },
+        {
+          "field": "wcb_acres",
+          "label": "WCB",
+          "color": "#1565c0"
+        }
+      ]
+    },
+    {
+      "query": "by_funder",
+      "title": "Recorded funding by funder type",
+      "subtitle": "WCB awards count as state funding",
+      "category": "funder",
+      "stacked": true,
+      "format": "usd",
+      "wide": true,
+      "series": [
+        {
+          "field": "almanac_usd",
+          "label": "Almanac transactions",
+          "color": "#2e7d32"
+        },
+        {
+          "field": "wcb_usd",
+          "label": "WCB awards",
+          "color": "#1565c0"
+        }
+      ]
+    }
   ],
-  "method": "Projects are Trust for Public Land Conservation Almanac 2024 sites and California Wildlife Conservation Board (WCB) approved projects (CDFW BIOS ds672, 1949–2025). With the TPL setting, a project counts when its records mention the Trust for Public Land or TPL: for an Almanac site its funding sponsor, program, data provider or source, owner, manager, easement holder, notes or name; for a WCB project its grantee, name or notes. A project is in the area when any of its resolution-10 H3 cells (about 1.5 ha) is, and its acres and funding are allocated by the share of its cells inside the area. Almanac acres are the site's recorded acres and funding the sum of its transactions; WCB acres are the board's recorded acres (which for many projects do not describe the protected area) and funding is the WCB award. A WCB project is treated as a duplicate, and left out of the totals and charts, when half or more of its cells in the area lie in an Almanac site of the same set. Mapped footprint is the area of the union of all project cells. Almanac coverage ends around 2017 in most states. The Almanac's H3 layer leaves out sites too small to hold a resolution-10 cell, so 65 of the 444 TPL sites (52 of them New Jersey lots of a fraction of an acre, 32 acres in all) are missing from these counts."
+  "method": "Projects are Trust for Public Land Conservation Almanac 2024 sites and California Wildlife Conservation Board (WCB) approved projects (CDFW BIOS ds672, 1949–2025). With the TPL setting, a project counts when its records mention the Trust for Public Land or TPL: for an Almanac site its funding sponsor, program, data provider or source, owner, manager, easement holder, notes or name; for a WCB project its grantee, name or notes. A project here is a piece of land, not a record. WCB records one row per board action (a grant, then augmentations, fund shifts, changes of scope and later phases), often repeating the same polygon; WCB records whose footprints in the area nearly coincide (shared resolution-10 cells 90% or more of the larger record's) are one project, named after the largest, with their awards added up. A WCB project and an Almanac site of the set that share half or more of each one's cells are one project, the Almanac site, with the WCB awards added to its funding (the Almanac's own funding records hold almost no WCB money). Acres are mapped footprint: the area of the resolution-10 H3 cells (about 1.5 ha each) a project covers inside the area, and the total is the area of the union of all project cells, so overlapping projects count each acre once. Recorded acres (the Almanac site's acres, or the largest WCB record's reported acres, many of which do not describe the protected area) are shown as a detail. Funding is the sum of an Almanac site's transactions and its WCB awards, each allocated by the share of the record's cells inside the area. Almanac coverage ends around 2017 in most states. The Almanac's H3 layer leaves out sites too small to hold a resolution-10 cell, so 65 of the 444 TPL sites (52 of them New Jersey lots of a fraction of an acre, 32 acres in all) are missing from these counts."
 }

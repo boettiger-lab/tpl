@@ -189,9 +189,23 @@ async function renderProject(el, { engine, app, explorer: ex }) {
                 ? table(why.map(([k, v]) => [k, mark(v), true]))
                 : '<p>None of its records name TPL; it is shown because the <b>All</b> projects setting is on.</p>');
         }
+        const wcbSet = paramTokens(app, ex.state.params).WCB_SET;
+        const same = await q(sameLandSql(p, wcbSet)).catch(err => { console.error(err); return []; });
+        const others = same.filter(r => !(p.kind === 'wcb' && String(r.ProjectID) === String(p.id)));
+        if (others.length) {
+            html += p.kind === 'site'
+                ? `<h3>WCB board actions on the same land</h3><p class="pd-note">These Wildlife Conservation Board records cover mostly the same land as this site, so the report counts them as part of this project: its land once, and their awards added to its funding.</p>`
+                : `<h3>All WCB board actions on this land</h3><p class="pd-note">WCB records one row per board action (the grant, then augmentations, fund shifts and later phases). These share nearly the same footprint, so the report counts them as one project: its land once, and their awards added up.</p>`;
+            html += sameLandTable(same, p.kind === 'wcb' ? p.id : null);
+        }
         html += `<h3>Its land at a glance</h3><p class="pd-note">The report's own queries, run on this project's footprint. Open <b>Full report on this project</b> for the charts and the SQL.</p>
             <div class="pd-tiles pd-glance">${GLANCE.map((g, i) => `<div class="pd-tile skeleton" data-g="${i}"><div>${esc(g[3])}</div><b>…</b></div>`).join('')}</div>`;
         body.innerHTML = html;
+        body.querySelectorAll('a[data-project]').forEach(a => a.addEventListener('click', e => {
+            e.preventDefault();
+            const [kind, id] = a.dataset.project.split(':');
+            openProject(kind, id, a.dataset.name, { zoom: true });
+        }));
         highlight();
         if (p.zoom) { p.zoom = false; el.querySelector('[data-act=zoom]').click(); }
 
@@ -236,6 +250,36 @@ const measureTable = {
     css: `.lv-purpose { min-width: 180px; color: var(--text-2, #555); }`,
 };
 
+// WCB board actions on this project's land, by the rules of the Projects SQL
+// (scripts/build-project-sql.py): for a WCB record, records sharing 90% or
+// more of the larger footprint; for an Almanac site, records sharing half or
+// more of each one's cells. Whole footprints here, not the cells in an area.
+const WCB_HEX = "read_parquet('s3://public-tpl/wcb-approved-projects/hex/h0=*/data_0.parquet')";
+const ALM_HEX = "read_parquet('s3://public-tpl/conservation-almanac-2024-sites/hex/h0=*/data_0.parquet')";
+function sameLandSql(p, wcbSet) {
+    const me = p.kind === 'site'
+        ? `SELECT DISTINCT h0, h10 FROM ${ALM_HEX} WHERE tpl_id = ${Number(p.id)}`
+        : `SELECT DISTINCT h0, h10 FROM ${WCB_HEX} WHERE ProjectID = '${String(p.id).replace(/'/g, "''")}'`;
+    const keep = p.kind === 'site'
+        ? 's.shared >= 0.5 * c.n AND s.shared >= 0.5 * (SELECT COUNT(*) FROM me)'
+        : 's.shared >= 0.9 * GREATEST(c.n, (SELECT COUNT(*) FROM me))';
+    return `WITH me AS MATERIALIZED (${me}),
+      w AS MATERIALIZED (SELECT DISTINCT ProjectID, h0, h10 FROM ${WCB_HEX} WHERE h0 IN (SELECT DISTINCT h0 FROM me) AND (${wcbSet})),
+      c AS (SELECT ProjectID, COUNT(*) AS n FROM w GROUP BY 1),
+      s AS (SELECT w.ProjectID, COUNT(*) AS shared FROM w JOIN me ON me.h0 = w.h0 AND me.h10 = w.h10 GROUP BY 1)
+      SELECT p.ProjectID, p.ProjName, CAST(p.dtmBoardAp AS DATE) AS approved, p.Function, p.WCBFunding
+      FROM s JOIN c USING (ProjectID) JOIN ${WCB} p USING (ProjectID)
+      WHERE ${keep}
+      ORDER BY p.dtmBoardAp, p.ProjectID`;
+}
+const sameLandTable = (rows, selfId) => `<div class="pd-wrap"><table class="pt"><thead><tr><th>Approved</th><th>WCB record</th><th>Function</th><th class="n">Award</th></tr></thead><tbody>${
+    rows.map(r => `<tr><td>${esc(String(r.approved ?? '').slice(0, 10))}</td>
+      <td>${String(r.ProjectID) === String(selfId) ? `<b>${esc(r.ProjName)}</b> (this record)`
+        : `<a href="#" data-project="wcb:${esc(r.ProjectID)}" data-name="${esc(r.ProjName)}">${esc(r.ProjName)}</a>`}</td>
+      <td>${esc(r.Function ?? '')}</td><td class="n">${fmt(r.WCBFunding, 'usd')}</td></tr>`).join('')}
+    <tr><td></td><td><b>Total</b></td><td></td><td class="n"><b>${fmt(rows.reduce((t, r) => t + (Number(r.WCBFunding) || 0), 0), 'usd')}</b></td></tr>
+    </tbody></table></div>`;
+
 // ---- the year range --------------------------------------------------------
 
 const yearSpan = (app, params) => {
@@ -265,6 +309,14 @@ const YEAR_EXPR = {
     wcb: ['to-number', ['slice', ['to-string', ['get', 'dtmBoardAp']], 0, 4], 0],
 };
 
+// WCB board actions merged into a project (scripts/build-project-sql.py)
+const badge = r => {
+    const n = Number(r.n_wcb_records) || 0;
+    if (r.kind === 'site' && n > 0) return ` <span class="pt-badge" title="WCB records on mostly the same land are counted as part of this site">+ ${n} WCB</span>`;
+    if (r.kind === 'wcb' && n > 1) return ` <span class="pt-badge" title="WCB board actions on nearly the same land, counted as one project">${n} board actions</span>`;
+    return '';
+};
+
 const projectTable = {
     render(el, chart, rows) {
         rows = (rows || []).filter(r => r.id != null);
@@ -278,7 +330,7 @@ const projectTable = {
             <tbody>${shownRows.map(r => `
               <tr class="${r.duplicate ? 'dup' : ''}">
                 <td><a href="#${esc(r.kind)}/${esc(encodeURIComponent(r.id))}" data-project="${esc(r.kind)}:${esc(r.id)}" data-name="${esc(r.name)}"
-                       title="Open this project's details">${esc(r.name)}</a>${r.duplicate ? ' <span class="pt-badge" title="Half or more of it lies in an Almanac site, so it is left out of the totals">duplicate</span>' : ''}</td>
+                       title="Open this project's details">${esc(r.name)}</a>${badge(r)}</td>
                 <td>${esc(r.source)}</td><td>${esc(r.year ?? '')}</td><td>${esc(r.county ?? '')}</td><td>${esc(r.ptype)}</td>
                 <td class="n">${fmt(r.acres_in, 'int')}${r.share < 0.995 ? ` <span class="pt-share" title="Share of the project's footprint inside the area">(${Math.round(100 * r.share)}%)</span>` : ''}</td>
                 <td class="n">${fmt(r.funding, 'usd')}</td></tr>`).join('')}

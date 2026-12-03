@@ -1,0 +1,19 @@
+{
+  "label": "Parks and access",
+  "color": "#1b7f6b",
+  "blurb": "Which projects are public parks in TPL's ParkServe, and how many people live within a 10-minute walk of them.",
+  "queries": { "parks": { "file": "parks.sql" }, "walk": { "file": "walk.sql" } },
+  "headlines": [
+    { "query": "parks", "field": "park_share", "label": "Project land in ParkServe parks", "format": "pct", "compare": true },
+    { "query": "parks", "field": "n_parks", "label": "Parks on project land", "format": "int" },
+    { "query": "walk", "field": "walk_pop", "label": "Residents within a 10-minute walk of those parks", "format": "compact" },
+    { "query": "walk", "field": "walk_low_income_share", "label": "… in lower-income block groups", "format": "pct", "compare": true,
+      "note": "Median household income under $80,000" }
+  ],
+  "charts": [
+    { "query": "parks", "title": "Parks on project land", "subtitle": "ParkServe parks by acres overlapping the projects (top 10)",
+      "category": "park_name", "format": "acres", "sort": "desc", "limit": 10, "wide": true, "label_width": 220,
+      "series": [ { "field": "overlap_acres", "label": "Acres of overlap", "color": "#1b7f6b" } ] }
+  ],
+  "method": "Parks are Trust for Public Land's ParkServe parks with public access (2026 release) on resolution-10 H3 cells; a park counts when any of its cells is project land. Walk zones are ParkServe's 10-minute-walk service areas of those parks (about half a mile along the street network). Residents are ACS 2020–2024 block-group populations spread evenly over each block group's resolution-10 cells and counted on cells inside the walk zones; lower-income block groups have a median household income under $80,000. ParkServe maps parks in cities and towns, so rural projects rarely appear."
+}

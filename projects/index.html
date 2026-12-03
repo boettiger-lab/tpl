@@ -32,8 +32,8 @@
     <main id="glen"></main>
     <script type="module">
         import { createExplorer } from 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen-charts@v0.23.1/core/explorer.js';
-        import extensions from './app/extensions.js';
-        createExplorer({ extensions });
+        import extensions, { attach } from './app/extensions.js';
+        createExplorer({ extensions }).then(attach);
     </script>
 </body>
 </html>

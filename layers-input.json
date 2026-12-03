@@ -205,6 +205,60 @@
       ]
     },
     {
+      "collection_id": "census/census-2026/unsd",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2026/unsd/collection.json",
+      "assets": [
+        {
+          "id": "unsd-pmtiles",
+          "display_name": "Unified School Districts",
+          "group": "School Districts",
+          "visible": false,
+          "tooltip_fields": [
+            "NAME",
+            "GEOID",
+            "LOGRADE",
+            "HIGRADE"
+          ]
+        }
+      ]
+    },
+    {
+      "collection_id": "census/census-2026/elsd",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2026/elsd/collection.json",
+      "assets": [
+        {
+          "id": "elsd-pmtiles",
+          "display_name": "Elementary School Districts",
+          "group": "School Districts",
+          "visible": false,
+          "tooltip_fields": [
+            "NAME",
+            "GEOID",
+            "LOGRADE",
+            "HIGRADE"
+          ]
+        }
+      ]
+    },
+    {
+      "collection_id": "census/census-2026/scsd",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2026/scsd/collection.json",
+      "assets": [
+        {
+          "id": "scsd-pmtiles",
+          "display_name": "Secondary School Districts",
+          "group": "School Districts",
+          "visible": false,
+          "tooltip_fields": [
+            "NAME",
+            "GEOID",
+            "LOGRADE",
+            "HIGRADE"
+          ]
+        }
+      ]
+    },
+    {
       "collection_id": "conservation-almanac-2024-sites",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-tpl/conservation-almanac-2024-sites/stac-collection.json",
       "assets": [

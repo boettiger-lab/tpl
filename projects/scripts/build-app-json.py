@@ -87,7 +87,7 @@ app = {
                     "kind_label": "Drawn area", "compare_with": False}],
   "default_mode": "state",
   "overview": "projects",
-  "themes": ["climate", "biodiversity", "equity"],
+  "themes": ["climate", "biodiversity", "carbon", "landcover", "parks", "equity"],
   "jurisdictions": [
     {"id": "county", "label": "Counties", "singular": "County", "multiple": True,
      "description": "One or more counties in the chosen state; the report covers the projects' land inside them",

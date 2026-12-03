@@ -911,6 +911,9 @@
   "themes": [
     "climate",
     "biodiversity",
+    "carbon",
+    "landcover",
+    "parks",
     "equity"
   ],
   "jurisdictions": [

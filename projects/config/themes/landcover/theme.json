@@ -1,0 +1,22 @@
+{
+  "label": "Land cover",
+  "color": "#6b8e23",
+  "blurb": "What covers the project land now, and how that has changed since 2001.",
+  "queries": { "landcover": { "file": "landcover.sql" } },
+  "headlines": [
+    { "query": "landcover", "row": { "cover": "Forest" }, "field": "share_2025", "label": "Forest", "format": "pct", "compare": true,
+      "detail_field": "share_2001", "detail_format": "pct", "detail_template": "{} in 2001" },
+    { "query": "landcover", "row": { "cover": "Wetlands" }, "field": "share_2025", "label": "Wetlands", "format": "pct", "compare": true,
+      "detail_field": "share_2001", "detail_format": "pct", "detail_template": "{} in 2001" },
+    { "query": "landcover", "row": { "cover": "Farmland" }, "field": "share_2025", "label": "Farmland", "format": "pct", "compare": true,
+      "detail_field": "share_2001", "detail_format": "pct", "detail_template": "{} in 2001" },
+    { "query": "landcover", "row": { "cover": "Developed" }, "field": "share_2025", "label": "Developed", "format": "pct", "compare": true,
+      "detail_field": "share_2001", "detail_format": "pct", "detail_template": "{} in 2001" }
+  ],
+  "charts": [
+    { "query": "landcover", "title": "Land cover on project land, 2001 and 2025", "subtitle": "Share of project land by dominant NLCD class",
+      "category": "cover", "format": "pct", "wide": true,
+      "series": [ { "field": "share_2001", "label": "2001", "color": "#b5c99a" }, { "field": "share_2025", "label": "2025", "color": "#6b8e23" } ] }
+  ],
+  "method": "Annual National Land Cover Database (NLCD) Collection 1.2, the dominant class of each resolution-10 H3 cell of project land, in 2001 and 2025. Forest is NLCD 41–43, shrubland 52, grassland 71, farmland 81–82 (pasture and crops), wetlands 90 and 95, developed 21–24. NLCD covers the conterminous US only."
+}

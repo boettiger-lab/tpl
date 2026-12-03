@@ -1,0 +1,18 @@
+{
+  "label": "Carbon",
+  "color": "#5b4a2f",
+  "blurb": "Carbon stored on the project land that could not be recovered by 2050 if lost.",
+  "queries": { "carbon": { "file": "carbon.sql" } },
+  "headlines": [
+    { "query": "carbon", "field": "irrecoverable_t", "label": "Irrecoverable carbon", "format": "compact",
+      "detail_field": "irrecoverable_t_per_acre", "detail_format": "num1", "detail_template": "{} tonnes C per acre", "compare": true },
+    { "query": "carbon", "field": "vulnerable_t", "label": "Vulnerable carbon", "format": "compact", "note": "Tonnes C that land conversion would release" },
+    { "query": "carbon", "field": "manageable_t", "label": "Manageable carbon", "format": "compact",
+      "detail_field": "manageable_t_per_acre", "detail_format": "num1", "detail_template": "{} tonnes C per acre" }
+  ],
+  "charts": [
+    { "query": "carbon", "title": "Carbon on project land by pool", "subtitle": "Tonnes of carbon, 2024. Each pool includes the next.",
+      "category": "pool", "format": "compact", "series": [ { "field": "t", "label": "Tonnes C", "color": "#5b4a2f" } ] }
+  ],
+  "method": "Conservation International's 2024 update (v2) of Noon et al. (2022): carbon density in above- and below-ground biomass and soil, as tonnes of carbon per resolution-9 H3 cell. Manageable carbon is the stock people can influence; vulnerable carbon is what a typical land conversion would release; irrecoverable carbon is the vulnerable carbon that, once lost, would not recover by 2050. Each resolution-9 cell counts by the share of its area that is project land."
+}

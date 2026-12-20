@@ -32,8 +32,8 @@
   },
   "collections": [
     {
-      "collection_id": "landvote",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-tpl/landvote/stac-collection.json",
+      "collection_id": "tpl/landvote",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-tpl/landvote/collection.json",
       "assets": [
         {
           "id": "landvote-pmtiles",
@@ -73,8 +73,8 @@
       ]
     },
     {
-      "collection_id": "wetlands-nwi",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-wetlands/nwi/stac-collection.json",
+      "collection_id": "wetlands/nwi",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-wetlands/nwi/collection.json",
       "assets": [
         {
           "id": "nwi-pmtiles",
@@ -90,8 +90,8 @@
       ]
     },
     {
-      "collection_id": "epa-sab-v3-cws",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-epa-water/epa-sab-v3/cws/stac-collection.json",
+      "collection_id": "epa-water/epa-sab-v3/cws",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-epa-water/epa-sab-v3/cws/collection.json",
       "assets": [
         {
           "id": "sab-cws-pmtiles",
@@ -111,8 +111,8 @@
       ]
     },
     {
-      "collection_id": "irrecoverable-carbon",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-carbon/stac-collection.json",
+      "collection_id": "carbon",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-carbon/collection.json",
       "assets": [
         {
           "id": "v2-irrecoverable-2024-cog",
@@ -123,8 +123,8 @@
       ]
     },
     {
-      "collection_id": "svi-2022",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-social-vulnerability/2022/stac-collection.json",
+      "collection_id": "social-vulnerability/2022",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-social-vulnerability/2022/collection.json",
       "assets": [
         {
           "id": "county-pmtiles",
@@ -153,8 +153,8 @@
       ]
     },
     {
-      "collection_id": "census-2024-cd",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2024/cd/stac-collection.json",
+      "collection_id": "census/census-2024/cd",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2024/cd/collection.json",
       "assets": [
         {
           "id": "cd-pmtiles",
@@ -170,8 +170,8 @@
       ]
     },
     {
-      "collection_id": "census-2025-sldl",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2025/sldl/stac-collection.json",
+      "collection_id": "census/census-2025/sldl",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2025/sldl/collection.json",
       "assets": [
         {
           "id": "sldl-pmtiles",
@@ -187,8 +187,8 @@
       ]
     },
     {
-      "collection_id": "census-2025-sldu",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2025/sldu/stac-collection.json",
+      "collection_id": "census/census-2025/sldu",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2025/sldu/collection.json",
       "assets": [
         {
           "id": "sldu-pmtiles",
@@ -258,8 +258,8 @@
       ]
     },
     {
-      "collection_id": "conservation-almanac-2024-sites",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-tpl/conservation-almanac-2024-sites/stac-collection.json",
+      "collection_id": "tpl/conservation-almanac-2024-sites",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-tpl/conservation-almanac-2024-sites/collection.json",
       "assets": [
         {
           "id": "conservation-almanac-2024-sites-pmtiles",
@@ -282,13 +282,13 @@
       ]
     },
     {
-      "collection_id": "conservation-almanac-2024-funding",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-tpl/conservation-almanac-2024-funding/stac-collection.json",
+      "collection_id": "tpl/conservation-almanac-2024-funding",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-tpl/conservation-almanac-2024-funding/collection.json",
       "assets": []
     },
     {
-      "collection_id": "parkserve-2025-parks",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-tpl/parkserve-2025/parks/stac-collection.json",
+      "collection_id": "tpl/parkserve-2025/parks",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-tpl/parkserve-2025/parks/collection.json",
       "assets": [
         {
           "id": "parks-pmtiles",
@@ -310,8 +310,8 @@
       ]
     },
     {
-      "collection_id": "parkserve-2025-service-areas",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-tpl/parkserve-2025/service-areas/stac-collection.json",
+      "collection_id": "tpl/parkserve-2025/service-areas",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-tpl/parkserve-2025/service-areas/collection.json",
       "assets": [
         {
           "id": "service-areas-pmtiles",
@@ -326,8 +326,8 @@
       ]
     },
     {
-      "collection_id": "pad-us-4.1-combined",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-padus/padus-4-1/combined/stac-collection.json",
+      "collection_id": "padus/padus-4-1/combined",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-padus/padus-4-1/combined/collection.json",
       "assets": [
         {
           "id": "combined-pmtiles",
@@ -351,8 +351,8 @@
       ]
     },
     {
-      "collection_id": "usfws-critical-habitat-final",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-usfws/critical-habitat/final/stac-collection.json",
+      "collection_id": "usfws/critical-habitat/final",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-usfws/critical-habitat/final/collection.json",
       "assets": [
         {
           "id": "final-pmtiles",
@@ -371,8 +371,8 @@
       ]
     },
     {
-      "collection_id": "usfws-critical-habitat-proposed",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-usfws/critical-habitat/proposed/stac-collection.json",
+      "collection_id": "usfws/critical-habitat/proposed",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-usfws/critical-habitat/proposed/collection.json",
       "assets": [
         {
           "id": "proposed-pmtiles",
@@ -391,8 +391,8 @@
       ]
     },
     {
-      "collection_id": "nlcd",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-land-cover/nlcd/stac-collection.json",
+      "collection_id": "land-cover/nlcd",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-land-cover/nlcd/collection.json",
       "assets": [
         {
           "id": "nlcd-cog-2024",
@@ -403,8 +403,8 @@
       ]
     },
     {
-      "collection_id": "ghs-pop-2020",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-population/ghs-pop-2020/stac-collection.json",
+      "collection_id": "population/ghs-pop-2020",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-population/ghs-pop-2020/collection.json",
       "assets": [
         {
           "id": "ghs-pop-2020-cog",
@@ -416,8 +416,8 @@
       ]
     },
     {
-      "collection_id": "census-2024-county",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2024/county/stac-collection.json",
+      "collection_id": "census/census-2024/county",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2024/county/collection.json",
       "assets": [
         {
           "id": "county-pmtiles",
@@ -434,8 +434,8 @@
       ]
     },
     {
-      "collection_id": "acs-2020-2024-blockgroup",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/acs-2020-2024/blockgroup/stac-collection.json",
+      "collection_id": "census/acs-2020-2024/blockgroup",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/acs-2020-2024/blockgroup/collection.json",
       "assets": [
         {
           "id": "blockgroup-pmtiles",
@@ -457,8 +457,8 @@
       ]
     },
     {
-      "collection_id": "federal-trails-2026",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-trails/federal-trails-2026/stac-collection.json",
+      "collection_id": "trails/federal-trails-2026",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-trails/federal-trails-2026/collection.json",
       "assets": [
         {
           "id": "federal-trails-2026-pmtiles",
@@ -478,8 +478,8 @@
       ]
     },
     {
-      "collection_id": "usgs-fires-2021-combined",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-fire/usgs-fires-2021/combined/stac-collection.json",
+      "collection_id": "fire/usgs-fires-2021/combined",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-fire/usgs-fires-2021/combined/collection.json",
       "assets": [
         {
           "id": "combined-pmtiles",
@@ -506,8 +506,8 @@
       ]
     },
     {
-      "collection_id": "mobi-species-richness-all",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-mobi/mobi-species-richness-all/stac-collection.json",
+      "collection_id": "mobi/mobi-species-richness-all",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-mobi/mobi-species-richness-all/collection.json",
       "assets": [
         {
           "id": "species-richness-all-cog",
@@ -519,8 +519,8 @@
       ]
     },
     {
-      "collection_id": "usgs-ungulate-migration-ranges",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-usgs-ungulate-migration/ungulate-ranges/stac-collection.json",
+      "collection_id": "usgs-ungulate-migration/ungulate-ranges",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-usgs-ungulate-migration/ungulate-ranges/collection.json",
       "assets": [
         {
           "id": "ungulate-ranges-pmtiles",
@@ -539,8 +539,8 @@
       ]
     },
     {
-      "collection_id": "american-rivers-wild-scenic-designated",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-rivers/american-rivers/wild-scenic-designated/stac-collection.json",
+      "collection_id": "rivers/american-rivers/wild-scenic-designated",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-rivers/american-rivers/wild-scenic-designated/collection.json",
       "assets": [
         {
           "id": "wild-scenic-designated-pmtiles",
@@ -560,8 +560,8 @@
       ]
     },
     {
-      "collection_id": "usgs-wbd-hu8",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-usgs-wbd/wbd/hu8/stac-collection.json",
+      "collection_id": "usgs-wbd/wbd/hu8",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-usgs-wbd/wbd/hu8/collection.json",
       "assets": [
         {
           "id": "hu8-pmtiles",
@@ -578,8 +578,8 @@
       ]
     },
     {
-      "collection_id": "flood-hazard",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-hazard/flood-hazard/stac-collection.json",
+      "collection_id": "hazard/flood-hazard",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-hazard/flood-hazard/collection.json",
       "assets": [
         {
           "id": "flood-hazard-pmtiles",
@@ -596,8 +596,8 @@
       ]
     },
     {
-      "collection_id": "sea-level-rise",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-hazard/sea-level-rise/stac-collection.json",
+      "collection_id": "hazard/sea-level-rise",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-hazard/sea-level-rise/collection.json",
       "assets": [
         {
           "id": "sea-level-rise-pmtiles",
@@ -613,8 +613,8 @@
       ]
     },
     {
-      "collection_id": "silvis-wui-2020",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-wui/stac-collection.json",
+      "collection_id": "wui",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-wui/collection.json",
       "assets": [
         {
           "id": "wui-2020-pmtiles",
@@ -632,7 +632,7 @@
     },
     {
       "collection_id": "mappinginequality",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-mappinginequality/stac-collection.json",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-mappinginequality/collection.json",
       "assets": [
         {
           "id": "mappinginequality-pmtiles",
@@ -652,13 +652,13 @@
   ],
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.12.0/core/plugins/mcp.js",
       "options": {
         "url": "https://duckdb-mcp.nrp-nautilus.io/mcp",
         "prompt": "geospatial-analyst"
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/hex.js"
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.12.0/core/plugins/hex.js"
   ],
   "export": true
 }
